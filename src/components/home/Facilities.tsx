@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FacilityCard, type FacilityCardData } from "@/components/cards/FacilityCard";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Label } from "@/components/ui/Label";
@@ -33,6 +33,25 @@ function SlideButtons({ light }: { light?: boolean }) {
 export function Facilities() {
   const { label, title, description, featured, previews } = homeFacilitiesSection;
 
+  const detailFacility: FacilityCardData = {
+    label: featured.label,
+    title: featured.title,
+    description: featured.description,
+    imageSrc: featured.imageSrc,
+    detailImageSrc: featured.imageSrc,
+    mobileImageSrc: featured.mobileImageSrc,
+    iconSrc: featured.iconSrc,
+    points: featured.points,
+  };
+
+  const previewFacilities: FacilityCardData[] = previews.map((preview) => ({
+    label: preview.name,
+    title: preview.title,
+    description: preview.description,
+    imageSrc: preview.imageSrc,
+    points: [],
+  }));
+
   return (
     <Container>
       <Section id="facilities" className="bg-sky-blue py-sp-32 lg:py-sp-48">
@@ -42,94 +61,29 @@ export function Facilities() {
             <h2 className="type-h2 text-jet-black">{title}</h2>
           </div>
 
-          {/* Mobile */}
-          <div className="flex flex-col items-center gap-sp-32 lg:hidden">
-            <article className="flex w-full flex-col gap-sp-16 rounded-[var(--radius-m)] bg-ice-white p-sp-16">
-              <div className="flex flex-col gap-sp-12">
-                <div className="flex items-center gap-sp-16">
-                  <span className="inline-flex size-[28px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue">
-                    <Icon name="basketball-court" size={16} />
-                  </span>
-                  <h3 className="type-h6 text-jet-black">{featured.title}</h3>
-                </div>
-                <p className="type-t3 text-carbon-gray">{featured.description}</p>
-              </div>
-              <div className="relative h-[240px] w-full overflow-hidden rounded-[var(--radius-m)]">
-                <Image
-                  src={featured.mobileImageSrc ?? featured.imageSrc}
-                  alt={featured.title}
-                  fill
-                  sizes="100vw"
-                  className="object-cover object-bottom"
-                />
-              </div>
-              <ul className="flex flex-col gap-sp-8">
-                {featured.points.map((point) => (
-                  <li key={point} className="flex items-start gap-sp-16">
-                    <span className="mt-[2px] inline-flex size-[16px] shrink-0 items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue">
-                      <Icon name="checked" size={8} className="text-jet-black" />
-                    </span>
-                    <span className="type-t3 text-jet-black">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-            <SlideButtons light />
+          <div className="flex flex-col lg:hidden">
+            <FacilityCard facility={detailFacility} variant="detail" />
+            <div className="mt-sp-32 flex justify-center">
+              <SlideButtons light />
+            </div>
           </div>
 
-          {/* Desktop */}
           <div className="hidden gap-sp-24 lg:flex">
-            <article className="flex h-[400px] flex-1 items-center gap-sp-24 overflow-hidden rounded-[var(--radius-l)] bg-ice-white p-sp-24">
-              <div className="relative h-full flex-1 overflow-hidden rounded-[var(--radius-m)]">
-                <Image
-                  src={featured.imageSrc}
-                  alt={featured.title}
-                  fill
-                  sizes="20vw"
-                  className="object-cover object-bottom"
-                />
-              </div>
-              <div className="flex h-full flex-1 flex-col justify-between">
-                <div className="flex flex-col gap-sp-16">
-                  <span className="inline-flex size-[36px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue">
-                    <Icon name="basketball-court" size={20} />
-                  </span>
-                  <div className="flex flex-col gap-sp-8">
-                    <h3 className="type-h6 text-jet-black">{featured.title}</h3>
-                    <p className="type-t1 text-carbon-gray">{featured.description}</p>
-                  </div>
-                </div>
-                <ul className="flex flex-col gap-sp-8">
-                  {featured.points.map((point) => (
-                    <li key={point} className="flex items-center gap-sp-16">
-                      <span className="inline-flex size-[18px] shrink-0 items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue">
-                        <Icon name="checked" size={10} className="text-jet-black" />
-                      </span>
-                      <span className="type-t1 text-jet-black">{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+            <FacilityCard
+              facility={detailFacility}
+              variant="detail"
+              className="min-w-0 lg:flex-1"
+            />
 
-            <div className="flex flex-1 flex-col justify-between gap-sp-24">
+            <div className="flex min-w-0 flex-1 flex-col justify-between gap-sp-24">
               <div className="flex gap-sp-24">
-                {previews.map((item) => (
-                  <div
-                    key={item.name}
-                    className="relative h-[260px] flex-1 overflow-hidden rounded-[var(--radius-l)]"
-                  >
-                    <Image
-                      src={item.imageSrc}
-                      alt={item.name}
-                      fill
-                      sizes="15vw"
-                      className="object-cover object-bottom"
-                    />
-                    <span className="absolute left-sp-16 top-sp-16 inline-flex items-center justify-center rounded-[var(--radius-xl)] bg-black/20 px-sp-16 py-[4px] text-[14px] font-medium leading-[1.5] text-ice-white backdrop-blur-[2px]">
-                      {item.name}
-                    </span>
-                  </div>
+                {previewFacilities.map((facility) => (
+                  <FacilityCard
+                    key={facility.label}
+                    facility={facility}
+                    variant="preview"
+                    className="min-w-0 flex-1"
+                  />
                 ))}
               </div>
               <div className="flex items-end justify-between gap-sp-16 pb-[4px]">

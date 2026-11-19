@@ -27,6 +27,8 @@ export type HomeValueCard = {
 
 export type HomeFacilityPreview = {
   name: string;
+  title: string;
+  description: string;
   imageSrc: string;
 };
 
@@ -128,7 +130,277 @@ export const homeFacilitiesSection = {
     ],
   },
   previews: [
-    { name: "Indoor", imageSrc: "/images/home/facilities/indoor.png" },
-    { name: "Outdoor", imageSrc: "/images/home/facilities/outdoor-default.png" },
+    {
+      name: "Indoor",
+      title: "Indoor Training Courts",
+      description: "Climate-controlled courts for focused year-round skill development.",
+      imageSrc: "/images/home/facilities/indoor.png",
+    },
+    {
+      name: "Outdoor",
+      title: "Outdoor Basketball Courts",
+      description: "Professional full-size courts for training and competitive games.",
+      imageSrc: "/images/home/facilities/outdoor-default.png",
+    },
   ] satisfies HomeFacilityPreview[],
+};
+
+export type HomeScheduleSession = {
+  title: string;
+  time: string;
+};
+
+export type HomeScheduleDay = {
+  day: string;
+  location: string;
+  sessions: HomeScheduleSession[];
+  imageSrc: string;
+  mobileImageSrc: string;
+  highlighted?: boolean;
+};
+
+export type HomeScheduleSection = {
+  label: string;
+  title: string;
+  description: string;
+  buttonLabel: string;
+  days: HomeScheduleDay[];
+};
+
+export const homeScheduleSection: HomeScheduleSection = {
+  label: "SCHEDULE",
+  title: "Weekly Training Schedule",
+  description:
+    "Plan your training week with structured sessions designed for different athlete levels and programs.",
+  buttonLabel: "View Location",
+  days: [
+    {
+      day: "Monday",
+      location: "City Court",
+      sessions: [
+        { title: "Performance Training", time: "16:00 – 17:30" },
+        { title: "Player Development Training", time: "17:45 – 19:15" },
+      ],
+      imageSrc: "/images/home/schedule/schedule-hover-desktop.png",
+      mobileImageSrc: "/images/home/schedule/schedule-hover-mobile.png",
+    },
+    {
+      day: "Tuesday",
+      location: "Sport Center",
+      sessions: [
+        { title: "Rookie Hoopers Program", time: "16:00 – 17:30" },
+        { title: "Shooting & Skills Lab", time: "17:45 – 19:15" },
+      ],
+      imageSrc: "/images/home/schedule/schedule-hover-desktop.png",
+      mobileImageSrc: "/images/home/schedule/schedule-hover-mobile.png",
+      highlighted: true,
+    },
+    {
+      day: "Friday",
+      location: "HoopClub Arena",
+      sessions: [
+        { title: "Girls Basketball Academy", time: "16:00 – 17:30" },
+        { title: "Boys Competitive Program", time: "18:00 – 19:30" },
+      ],
+      imageSrc: "/images/home/schedule/schedule-hover-desktop.png",
+      mobileImageSrc: "/images/home/schedule/schedule-hover-mobile.png",
+    },
+    {
+      day: "Saturday",
+      location: "City Court",
+      sessions: [
+        { title: "Performance Training", time: "17:00 – 18:30" },
+        { title: "Game Strategy & Scrimmage", time: "18:45 – 20:15" },
+      ],
+      imageSrc: "/images/home/schedule/schedule-hover-desktop.png",
+      mobileImageSrc: "/images/home/schedule/schedule-hover-mobile.png",
+    },
+    {
+      day: "Sunday",
+      location: "HoopClub Arena",
+      sessions: [
+        { title: "Shooting & Skills Lab", time: "08:30 – 10:00" },
+        { title: "Girls Basketball Academy", time: "10:15 – 11:45" },
+        { title: "Game Strategy & Scrimmage", time: "13:00 – 15:00" },
+      ],
+      imageSrc: "/images/home/schedule/schedule-hover-desktop.png",
+      mobileImageSrc: "/images/home/schedule/schedule-hover-mobile.png",
+    },
+  ],
+};
+
+export type HomeEvent = {
+  title: string;
+  description?: string;
+  date?: string;
+  time?: string;
+  location?: string;
+  imageSrc?: string;
+  mobileImageSrc?: string;
+  expanded?: boolean;
+};
+
+export type HomeEventsSection = {
+  label: string;
+  title: string;
+  description: string;
+  buttonLabel: string;
+  featuredImageSrc: string;
+  featuredMobileImageSrc: string;
+  events: HomeEvent[];
+};
+
+export const homeEventsSection: HomeEventsSection = {
+  label: "UPCOMING EVENTS",
+  title: "Upcoming Tournaments and Basketball Events",
+  description:
+    "Stay updated with tournaments, training camps & competitive matches hosted by HoopClub.",
+  buttonLabel: "Join the Tournament",
+  featuredImageSrc: "/images/home/events/featured-desktop.png",
+  featuredMobileImageSrc: "/images/home/events/featured-mobile.png",
+  events: [
+    { title: "City Sports Center" },
+    {
+      title: "HoopClub Youth Tournament",
+      description: "Junior competition promoting teamwork, growth, and sportsmanship.",
+      date: "Saturday, July 13, 2030",
+      time: "09:00 AM",
+      location: "HoopClub Academy Tournament",
+      imageSrc: "/images/home/events/hover-desktop.png",
+      mobileImageSrc: "/images/home/events/hover-mobile.png",
+      expanded: true,
+    },
+    { title: "Elite Skills Training Camp" },
+    { title: "City League Showcase Match" },
+  ],
+};
+
+export type HomeCtaField = {
+  id: string;
+  label: string;
+  placeholder: string;
+  type?: "text" | "email" | "tel" | "number" | "select";
+  options?: string[];
+};
+
+export type HomeCtaSection = {
+  label: string;
+  title: string;
+  description: string;
+  buttonLabel: string;
+  backgroundSrc: string;
+  mobileBackgroundSrc: string;
+  fields: HomeCtaField[];
+};
+
+export const homeCtaSection: HomeCtaSection = {
+  label: "JOIN HOOPCLUB ACADEMY",
+  title: "Start Your Basketball Journey",
+  description:
+    "Join HoopClub and train with experienced coaches dedicated to developing confident and skilled athletes.",
+  buttonLabel: "Register Now",
+  backgroundSrc: "/images/home/cta/background-desktop.png",
+  mobileBackgroundSrc: "/images/home/cta/background-mobile.png",
+  fields: [
+    { id: "full-name", label: "Full Name", placeholder: "Your full name", type: "text" },
+    { id: "email", label: "Email Address", placeholder: "Your email address", type: "email" },
+    { id: "phone", label: "Phone Number", placeholder: "Your phone number", type: "tel" },
+    { id: "age", label: "Player Age", placeholder: "Your player age", type: "number" },
+    {
+      id: "skill-level",
+      label: "Skill Level",
+      placeholder: "Select skill level",
+      type: "select",
+      options: ["Beginner", "Intermediate", "Advanced"],
+    },
+    {
+      id: "program",
+      label: "Preferred Training Program",
+      placeholder: "Choose a program",
+      type: "select",
+      options: [
+        "Rookie Hoopers Program",
+        "Junior Skills Development",
+        "Boys Competitive Program",
+      ],
+    },
+  ],
+};
+
+export type HomeMembershipPlan = {
+  name: string;
+  badge: string;
+  description: string;
+  features: string[];
+  monthlyPrice: string;
+  annualPrice: string;
+  savings: string;
+  billingNote: string;
+  highlighted?: boolean;
+};
+
+export type HomeMembershipSection = {
+  label: string;
+  title: string;
+  description: string;
+  desktopButtonLabel: string;
+  mobileButtonLabel: string;
+  plans: HomeMembershipPlan[];
+};
+
+export const homeMembershipSection: HomeMembershipSection = {
+  label: "MEMBERSHIP",
+  title: "Membership Plan Packages",
+  description:
+    "Flexible training plans designed for beginners, developing athletes, and competitive players.",
+  desktopButtonLabel: "Choose Your Plan",
+  mobileButtonLabel: "Send Program Inquiry",
+  plans: [
+    {
+      name: "Rookie Plan",
+      badge: "Beginner",
+      description: "The perfect starting point for building fundamental basketball skills.",
+      features: [
+        "Club Training T-Shirt",
+        "Basic Skill Development",
+        "Court Access for Practice",
+        "2 Training Sessions per Week",
+      ],
+      monthlyPrice: "$39",
+      annualPrice: "$420",
+      savings: "Save $48 annually",
+      billingNote: "Flexible billing options",
+    },
+    {
+      name: "Youth Players",
+      badge: "Most Popular",
+      description: "Take your game further with competitive training and faster development.",
+      features: [
+        "Club Training T-Shirt",
+        "Weekly Scrimmage Games",
+        "Strength & Conditioning Training",
+        "3 Training Sessions per Week",
+      ],
+      monthlyPrice: "$69",
+      annualPrice: "$720",
+      savings: "Save $108 annually",
+      billingNote: "Flexible billing options",
+      highlighted: true,
+    },
+    {
+      name: "Elite Athlete Plan",
+      badge: "Professional",
+      description: "Reach your full potential through advanced coaching and elite-level training.",
+      features: [
+        "Exclusive Training Camps",
+        "Advanced Tactical Coaching",
+        "Performance Analysis Sessions",
+        "4 Training Sessions per Week",
+      ],
+      monthlyPrice: "$99",
+      annualPrice: "$1.020",
+      savings: "Save $168 annually",
+      billingNote: "Flexible billing options",
+    },
+  ],
 };

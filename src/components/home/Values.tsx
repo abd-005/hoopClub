@@ -19,7 +19,7 @@ export function Values() {
             <div className="lg:pt-sp-8">
               <Label>CORE VALUES</Label>
             </div>
-            <p className="type-h4 text-jet-black lg:w-[867px] lg:shrink-0">{valuesHeroCopy}</p>
+            <p className="type-h4 max-w-[867px] text-jet-black lg:flex-1">{valuesHeroCopy}</p>
           </div>
 
           <div className="flex flex-col gap-sp-16 lg:flex-row lg:gap-sp-24">
@@ -121,7 +121,7 @@ export function Values() {
             </article>
 
             {/* Right card */}
-            <article className="relative flex h-[300px] flex-col justify-between overflow-hidden rounded-[var(--radius-m)] p-sp-16 lg:h-[450px] lg:w-[421.333px] lg:flex-none lg:rounded-[var(--radius-l)] lg:p-sp-24">
+            <article className="relative flex h-[300px] flex-col justify-between overflow-hidden rounded-[var(--radius-m)] p-sp-16 lg:h-[450px] lg:flex-1 lg:rounded-[var(--radius-l)] lg:p-sp-24">
               <Image
                 src={valuesCharacterCard.mobileImageSrc}
                 alt=""

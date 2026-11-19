@@ -7,9 +7,9 @@ import { Section } from "@/components/ui/Section";
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
   { label: "Programs", href: "/programs" },
-  { label: "Events", href: "/programs" },
-  { label: "Blog", href: "/about" },
-  { label: "Membership", href: "/programs" },
+  { label: "Events", href: "/#events" },
+  { label: "Blog", href: "/#blog" },
+  { label: "Membership", href: "/#membership" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -99,6 +99,7 @@ export function Footer() {
                       aria-label="Email address"
                       placeholder="Your Email Addres"
                       className="type-t3 min-w-0 flex-1 bg-transparent text-jet-black outline-none placeholder:text-steel-gray lg:text-[16px]"
+                      suppressHydrationWarning
                     />
                     <button
                       type="button"

@@ -11,8 +11,8 @@ import { Section } from "@/components/ui/Section";
 const NAV_ITEMS = [
   { label: "About", href: "/about" },
   { label: "Programs", href: "/programs" },
-  { label: "Events", href: "/programs" },
-  { label: "Article", href: "/about" },
+  { label: "Events", href: "/#events" },
+  { label: "Article", href: "/#blog" },
 ] as const;
 
 export function HeaderShell() {

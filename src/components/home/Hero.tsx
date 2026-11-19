@@ -90,7 +90,7 @@ export function Hero() {
             className="hidden object-cover object-bottom lg:block"
           />
 
-          <div className="pointer-events-none absolute left-1/2 top-[114px] h-[285px] w-[290px] -translate-x-1/2 lg:top-[134px] lg:h-[850px] lg:w-[861.596px]">
+          <div className="pointer-events-none absolute left-1/2 top-[114px] z-0 h-[285px] w-[290px] -translate-x-1/2 lg:top-[134px] lg:h-[850px] lg:w-[861.596px]">
             <Image
               src="/images/home/hero-ball.png"
               alt=""
@@ -142,7 +142,7 @@ export function Hero() {
                 </div>
 
                 <div className="relative flex w-full flex-col gap-sp-24 lg:w-[480px] lg:gap-sp-40">
-                  <div className="pointer-events-none absolute left-1/2 top-[calc(50%-0.5px)] h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2 lg:hidden">
+                  <div className="pointer-events-none absolute left-1/2 top-[calc(50%-0.5px)] z-0 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2 lg:hidden">
                     <Image
                       src="/images/home/hero-overlay-mobile.svg"
                       alt=""
@@ -151,7 +151,7 @@ export function Hero() {
                       className="absolute -left-sp-40 -top-sp-40 max-w-none"
                     />
                   </div>
-                  <div className="pointer-events-none absolute right-[-112px] top-[calc(50%-3.5px)] hidden h-[500px] w-[800px] -translate-y-1/2 lg:block">
+                  <div className="pointer-events-none absolute right-[-112px] top-[calc(50%-3.5px)] z-0 hidden h-[500px] w-[800px] -translate-y-1/2 lg:block">
                     <Image
                       src="/images/home/hero-overlay-desktop.svg"
                       alt=""
@@ -161,7 +161,7 @@ export function Hero() {
                     />
                   </div>
 
-                  <div className="flex flex-col gap-sp-16 lg:gap-sp-24">
+                  <div className="relative z-10 flex flex-col gap-sp-16 lg:gap-sp-24">
                     <div className="lg:hidden">
                       <SocialProof compact />
                     </div>
@@ -174,7 +174,7 @@ export function Hero() {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-sp-16 lg:block">
+                  <div className="relative z-10 flex items-center justify-between gap-sp-16 lg:block">
                     <div className="lg:hidden">
                       <CtaLink compact />
                     </div>

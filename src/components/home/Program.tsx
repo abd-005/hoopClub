@@ -49,7 +49,7 @@ export function Program() {
                 src={featured.images.mobile}
                 alt={featured.title}
                 fill
-                sizes="100vw"
+                sizes="(max-width: 1023px) 342px, 0px"
                 className="object-cover object-bottom"
               />
             </div>

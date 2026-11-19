@@ -7,6 +7,7 @@ export type FacilityCardData = {
   description: string;
   imageSrc: string;
   detailImageSrc?: string;
+  mobileImageSrc?: string;
   iconName?: Parameters<typeof Icon>[0]["name"];
   iconSrc?: string;
   points: string[];
@@ -19,41 +20,53 @@ type FacilityCardProps = {
 };
 
 export function FacilityCard({ facility, className = "", variant = "preview" }: FacilityCardProps) {
-  const { label, title, description, imageSrc, detailImageSrc, iconName = "basketball-court", iconSrc, points } = facility;
+  const { label, title, description, imageSrc, detailImageSrc, mobileImageSrc, iconName = "basketball-court", iconSrc, points } = facility;
 
   if (variant === "detail") {
     return (
-      <article className={`flex h-full w-full flex-col gap-sp-16 rounded-[var(--radius-l)] bg-ice-white p-sp-24 lg:flex-row lg:items-center lg:gap-sp-24 ${className}`.trim()}>
-        <div className="relative h-[220px] w-full overflow-hidden rounded-[var(--radius-m)] lg:h-full lg:min-h-[352px] lg:flex-1">
+      <article className={`flex w-full flex-col gap-sp-16 rounded-[var(--radius-m)] bg-ice-white p-sp-16 lg:h-[400px] lg:flex-row lg:items-center lg:gap-sp-24 lg:rounded-[var(--radius-l)] lg:p-sp-24 ${className}`.trim()}>
+        <div className="relative h-[240px] w-full overflow-hidden rounded-[var(--radius-m)] lg:h-full lg:min-h-[352px] lg:flex-1">
           <Image
-            src={detailImageSrc ?? imageSrc}
+            src={mobileImageSrc ?? detailImageSrc ?? imageSrc}
             alt={title}
             fill
-            sizes="(max-width: 1023px) 100vw, 40vw"
-            className="object-cover object-bottom"
+            sizes="(max-width: 1023px) 342px, 40vw"
+            className="object-cover object-bottom lg:hidden"
+          />
+          <Image
+            src={detailImageSrc ?? imageSrc}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 40vw, 0px"
+            className="hidden object-cover object-bottom lg:block"
+            aria-hidden
           />
         </div>
         <div className="flex flex-1 flex-col justify-between gap-sp-16 lg:h-full">
           <div className="flex flex-col gap-sp-16">
-            <div className="inline-flex size-[36px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue lg:size-[36px]">
+            <div className="inline-flex size-[28px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue lg:size-[36px]">
               {iconSrc ? (
-                <Image src={iconSrc} alt="" width={20} height={20} className="size-[20px]" />
+                <Image src={iconSrc} alt="" width={20} height={20} className="size-[16px] lg:size-[20px]" />
               ) : (
-                <Icon name={iconName} size={20} />
+                <>
+                  <Icon name={iconName} size={16} className="lg:hidden" />
+                  <Icon name={iconName} size={20} className="hidden lg:block" />
+                </>
               )}
             </div>
             <div className="flex flex-col gap-sp-8">
-              <h3 className="type-h6 text-jet-black">{title}</h3>
-              <p className="type-t1 text-carbon-gray">{description}</p>
+              <h3 className="type-h6 text-jet-black lg:text-[20px]">{title}</h3>
+              <p className="type-t3 text-carbon-gray lg:text-[16px]">{description}</p>
             </div>
           </div>
           <ul className="flex flex-col gap-sp-8">
             {points.map((point) => (
-              <li key={point} className="flex items-center gap-sp-16">
-                <span className="inline-flex size-[18px] shrink-0 items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue">
-                  <Icon name="checked" size={10} className="text-jet-black" />
+              <li key={point} className="flex items-start gap-sp-16 lg:items-center">
+                <span className="inline-flex size-[16px] shrink-0 items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue lg:size-[18px]">
+                  <Icon name="checked" size={8} className="text-jet-black lg:hidden" />
+                  <Icon name="checked" size={10} className="hidden text-jet-black lg:block" />
                 </span>
-                <span className="type-t1 text-jet-black">{point}</span>
+                <span className="type-t3 text-jet-black lg:text-[16px]">{point}</span>
               </li>
             ))}
           </ul>
