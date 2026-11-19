@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Design tokens extracted from Figma: Style Guide & Component
+   Colors 2:289, Typography 2:339, Button 80:493, Label 156:4544. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-champion-blue: #b4dbf9;
+  --color-sky-blue: #f0f5fa;
+  --color-electric-orange: #ff5500;
+  --color-jet-black: #222222;
+  --color-carbon-gray: #666666;
+  --color-steel-gray: #7a7a7a;
+  --color-ice-white: #ffffff;
+
+  --font-sans: var(--font-satoshi);
+
+  --spacing-sp-6: 6px;
+  --spacing-sp-8: 8px;
+  --spacing-sp-12: 12px;
+  --spacing-sp-16: 16px;
+  --spacing-sp-24: 24px;
+  --spacing-sp-48: 48px;
+
+  --radius-l: 16px;
+  --radius-xl: 100px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--color-ice-white);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ice-white);
+  color: var(--color-jet-black);
+  font-family: var(--font-satoshi), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------------------
+   Satoshi type scale. Mobile values are the default; >=1024px uses desktop.
+   Heading line heights: H1 1, H2 1.2, H3 1.3, H4/H5 1.4, H6 1.5.
+   Body line height: 1.5 for every step. Letter spacing: 0 throughout.
+   --------------------------------------------------------------------------- */
+.type-h1 { font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: 0; }
+.type-h2 { font-size: 36px; line-height: 1.2; font-weight: 500; letter-spacing: 0; }
+.type-h3 { font-size: 32px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
+.type-h4 { font-size: 22px; line-height: 1.4; font-weight: 400; letter-spacing: 0; }
+.type-h5 { font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: 0; }
+.type-h6 { font-size: 18px; line-height: 1.5; font-weight: 500; letter-spacing: 0; }
+.type-t1 { font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.type-t2 { font-size: 14px; line-height: 1.5; font-weight: 500; letter-spacing: 0; }
+.type-t3 { font-size: 14px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.type-t4 { font-size: 12px; line-height: 1.5; font-weight: 500; letter-spacing: 0; }
+.type-t5 { font-size: 12px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+
+@media (min-width: 1024px) {
+  .type-h1 { font-size: 92px; }
+  .type-h2 { font-size: 52px; }
+  .type-h3 { font-size: 40px; }
+  .type-h4 { font-size: 32px; }
+  .type-h5 { font-size: 24px; }
+  .type-h6 { font-size: 20px; }
+  .type-t1 { font-size: 18px; }
+  .type-t2 { font-size: 16px; }
+  .type-t3 { font-size: 16px; }
+  .type-t4 { font-size: 14px; }
+  .type-t5 { font-size: 14px; }
 }
