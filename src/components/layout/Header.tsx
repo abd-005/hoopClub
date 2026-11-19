@@ -17,10 +17,12 @@ const NAV_ITEMS = [
 
 export function HeaderShell() {
   const pathname = usePathname();
-  return <Header key={pathname} pathname={pathname} />;
+  /* Remount on navigation so the mobile menu always closes on a route change. */
+  return <Header key={pathname} />;
 }
 
-export function Header({ pathname }: { pathname: string }) {
+export function Header() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export function Header({ pathname }: { pathname: string }) {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50 pt-sp-16 text-ice-white lg:pt-sp-32">
+    <header className="absolute inset-x-0 top-0 z-50 pt-sp-16 text-ice-white lg:pt-sp-48">
       <Container>
         <Section>
           <div className="hidden items-center gap-sp-24 lg:flex">
@@ -113,33 +115,32 @@ export function Header({ pathname }: { pathname: string }) {
             </button>
           </div>
 
-          {menuOpen && (
-            <div
-              id="mobile-menu"
-              className="mt-sp-16 rounded-[var(--radius-l)] bg-ice-white p-sp-16 text-jet-black shadow-xl lg:hidden"
-            >
-              <nav aria-label="Mobile" className="flex flex-col gap-sp-12">
-                {NAV_ITEMS.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className="type-t2 rounded-[4px] px-sp-8 py-sp-8 hover:bg-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+          <div
+            id="mobile-menu"
+            hidden={!menuOpen}
+            className="mt-sp-16 rounded-[var(--radius-l)] bg-ice-white p-sp-16 text-jet-black shadow-xl lg:hidden"
+          >
+            <nav aria-label="Mobile" className="flex flex-col gap-sp-12">
+              {NAV_ITEMS.map((item) => (
                 <Link
-                  href="/contact"
+                  key={item.label}
+                  href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="type-t2 mt-sp-8 rounded-[var(--radius-xl)] bg-champion-blue px-sp-16 py-sp-12 text-center hover:bg-electric-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black"
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className="type-t2 rounded-[4px] px-sp-8 py-sp-8 hover:bg-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black"
                 >
-                  Get In Touch
+                  {item.label}
                 </Link>
-              </nav>
-            </div>
-          )}
+              ))}
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className="type-t2 mt-sp-8 rounded-[var(--radius-xl)] bg-champion-blue px-sp-16 py-sp-12 text-center hover:bg-electric-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black"
+              >
+                Get In Touch
+              </Link>
+            </nav>
+          </div>
         </Section>
       </Container>
     </header>

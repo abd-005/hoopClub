@@ -25,7 +25,7 @@ function LinkList({
   return (
     <div className="flex flex-col gap-sp-16">
       <h3 className="type-h6 text-jet-black lg:text-[20px]">{title}</h3>
-      <div className="grid grid-cols-2 gap-x-sp-16 gap-y-sp-12 lg:grid-cols-3 lg:gap-x-sp-16">
+      <div className="grid grid-cols-3 gap-x-sp-16 gap-y-sp-12 lg:gap-x-sp-16">
         {items.map((item) => (
           <Link
             key={item.label}
@@ -46,7 +46,7 @@ function SocialList() {
   return (
     <div className="flex flex-col gap-sp-16">
       <h3 className="type-h6 text-jet-black lg:text-[20px]">Social Media</h3>
-      <div className="grid grid-cols-2 gap-x-sp-16 gap-y-sp-12 lg:grid-cols-3 lg:gap-x-sp-16">
+      <div className="grid grid-cols-3 gap-x-sp-16 gap-y-sp-12 lg:gap-x-sp-16">
         {SOCIAL_LINKS.map((label) => (
           <span key={label} className="inline-flex items-center gap-sp-6 whitespace-nowrap text-jet-black">
             <span className="type-t3 lg:text-[16px]">{label}</span>
@@ -61,12 +61,12 @@ function SocialList() {
 
 export function Footer() {
   return (
-    <footer className="bg-ice-white pb-sp-24 pt-sp-24 lg:pb-sp-40 lg:pt-sp-48">
+    <footer>
       <Container>
-        <Section className="flex flex-col gap-sp-32 lg:gap-sp-48">
+        <Section className="-mx-sp-8 flex flex-col gap-sp-32 overflow-hidden rounded-[8px] bg-ice-white pb-sp-24 pt-sp-24 lg:-mx-sp-16 lg:gap-sp-48 lg:rounded-[var(--radius-l)] lg:pb-sp-40 lg:pt-sp-48">
           <div className="grid gap-sp-32 lg:grid-cols-[minmax(0,850px)_320px] lg:gap-sp-48">
             <div className="flex gap-sp-12 lg:gap-sp-40">
-              <div className="relative h-[180px] w-[80px] shrink-0 overflow-hidden rounded-[4px] lg:h-[350px] lg:w-[300px] lg:rounded-[var(--radius-l)]">
+              <div className="relative w-[80px] shrink-0 self-stretch overflow-hidden rounded-[4px] lg:h-[350px] lg:w-[300px] lg:rounded-[var(--radius-l)]">
                 <Image
                   src="/images/footer/footer-image.png"
                   alt="HoopClub athletes"
@@ -131,7 +131,7 @@ export function Footer() {
               alt="HoopClub"
               width={1304}
               height={282}
-              className="block w-full"
+              className="block h-auto w-full"
             />
             <div className="flex flex-col gap-sp-8 text-jet-black lg:absolute lg:bottom-sp-24 lg:left-0 lg:right-0 lg:flex-row lg:items-center lg:justify-between lg:gap-sp-48">
               <span className="type-t5 text-center lg:flex-1 lg:text-left lg:text-[16px] lg:font-medium">
