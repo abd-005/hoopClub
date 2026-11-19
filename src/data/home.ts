@@ -404,3 +404,192 @@ export const homeMembershipSection: HomeMembershipSection = {
     },
   ],
 };
+
+export type HomeTestimonial = {
+  name: string;
+  role: string;
+  imageSrc: string;
+  quote: string;
+};
+
+export type HomeTestimonialHighlight = {
+  label: string;
+  icon: "user" | "handshake" | "statuette" | "prize";
+};
+
+export type HomeTestimonialsSection = {
+  label: string;
+  title: string;
+  imageSrc: string;
+  logoSrc: string;
+  imageLabel: string;
+  established: string;
+  highlights: HomeTestimonialHighlight[];
+  satisfaction: string;
+  rating: string;
+  ratingLabel: string;
+  testimonials: HomeTestimonial[];
+};
+
+export const homeTestimonialsSection: HomeTestimonialsSection = {
+  label: "TESTIMONIALS",
+  title: "The Voices Behind the Journey",
+  imageSrc: "/images/home/testimonials/camp-photo.png",
+  logoSrc: "/images/home/testimonials/logo-vector.svg",
+  imageLabel: "Basketball Camp",
+  established: "Established 2025",
+  highlights: [
+    { label: "Professional Coach", icon: "user" },
+    { label: "Strong Community", icon: "handshake" },
+    { label: "Competitive Edge", icon: "statuette" },
+    { label: "95% Satisfaction Rate", icon: "prize" },
+  ],
+  satisfaction: "95% Satisfaction Rate",
+  rating: "4.9",
+  ratingLabel: "Highly Rated Basketball Academy",
+  testimonials: [
+    {
+      name: "Jordan Mitchell",
+      role: "U20 Athlete",
+      imageSrc: "/images/home/testimonials/avatar-jordan.png",
+      quote:
+        "Training at HoopClub helped me improve my shooting and confidence during games. The coaches push us to work hard while still making every practice session competitive and fun.",
+    },
+    {
+      name: "Sophia Martinez",
+      role: "U19 Athlete",
+      imageSrc: "/images/home/testimonials/avatar-sophia.png",
+      quote:
+        "The coaching team helped me sharpen my decision-making and trust my teammates. Every session is challenging, supportive, and focused on helping us grow as players.",
+    },
+    {
+      name: "Andrea Carter",
+      role: "U18 Athlete",
+      imageSrc: "/images/home/testimonials/avatar-andrea.png",
+      quote:
+        "HoopClub gave me the confidence to compete at a higher level. The training is intense, the community is welcoming, and I can see real progress in every game.",
+    },
+  ],
+};
+
+export type HomeBlogArticle = {
+  category: string;
+  title: string;
+  author: string;
+  date: string;
+  imageSrc: string;
+  mobileImageSrc?: string;
+  authorImageSrc: string;
+};
+
+export type HomeBlogSection = {
+  label: string;
+  title: string;
+  description: string;
+  buttonLabel: string;
+  articles: HomeBlogArticle[];
+};
+
+export const homeBlogSection: HomeBlogSection = {
+  label: "ARTICLE",
+  title: "Basketball Learning Center",
+  description:
+    "Explore player development insights, training advice, and updates from HoopClub training sessions and events.",
+  buttonLabel: "View All Articles",
+  articles: [
+    {
+      category: "Training Tips",
+      title: "5 Essential Basketball Drills for Young Players",
+      author: "Daniel Brooks",
+      date: "May 10, 2030",
+      imageSrc: "/images/home/blog/article-1.png",
+      mobileImageSrc: "/images/home/blog/article-1-mobile.png",
+      authorImageSrc: "/images/home/blog/author-daniel.png",
+    },
+    {
+      category: "Player Development",
+      title: "Why Team Chemistry Matters in Competitive Basketball",
+      author: "Olivia Martinez",
+      date: "May 5, 2030",
+      imageSrc: "/images/home/blog/article-2.png",
+      authorImageSrc: "/images/home/blog/author-olivia.png",
+    },
+    {
+      category: "Skill Development",
+      title: "How to Improve Shooting Accuracy Under Pressure",
+      author: "Marcus Reid",
+      date: "April 28, 2030",
+      imageSrc: "/images/home/blog/article-3.png",
+      authorImageSrc: "/images/home/blog/author-marcus.png",
+    },
+  ],
+};
+
+export type HomeFaqItem = {
+  number: string;
+  question: string;
+  answer: string;
+};
+
+export type HomeFaqSection = {
+  label: string;
+  title: string;
+  items: HomeFaqItem[];
+  cta: {
+    stat: string;
+    statLabel: string;
+    title: string;
+    description: string;
+    buttonLabel: string;
+    href: string;
+    imageSrc: string;
+    mobileImageSrc: string;
+  };
+};
+
+export const homeFaqSection: HomeFaqSection = {
+  label: "FAQ",
+  title: "Helpful Information and Resources",
+  items: [
+    {
+      number: "01",
+      question: "Can athletes join multiple programs?",
+      answer:
+        "Yes. Athletes can train in more than one program when their schedule and skill level are a good fit. Our coaching team can recommend the best combination during registration.",
+    },
+    {
+      number: "02",
+      question: "Which program should beginners join?",
+      answer:
+        "Beginners should start with the Rookie Hoopers Program. It focuses on fundamental skills, confidence, and court awareness in a supportive training environment.",
+    },
+    {
+      number: "03",
+      question: "How many training sessions are held each week?",
+      answer:
+        "Most programs include two to four training sessions each week, depending on the athlete's age group and chosen membership plan.",
+    },
+    {
+      number: "04",
+      question: "How do athletes register for HoopClub programs?",
+      answer:
+        "Complete the inquiry form on our Contact page. A member of our team will follow up with available sessions, program details, and next steps.",
+    },
+    {
+      number: "05",
+      question: "What age groups can join HoopClub training programs?",
+      answer:
+        "HoopClub welcomes athletes from around age 7 through youth and competitive levels depending on program requirements.",
+    },
+  ],
+  cta: {
+    stat: "500+",
+    statLabel: "Athletes Trained",
+    title: "Let's Talk Basketball",
+    description: "Connect with our team and explore opportunities to grow your game.",
+    buttonLabel: "Contact Our Team",
+    href: "/contact",
+    imageSrc: "/images/home/faq/contact-card.png",
+    mobileImageSrc: "/images/home/faq/contact-card-mobile.png",
+  },
+};
