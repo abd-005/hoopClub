@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
+import { Footer } from "@/components/layout/Footer";
+import { HeaderShell } from "@/components/layout/Header";
 import "./globals.css";
 
 const satoshi = localFont({
@@ -18,7 +21,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${satoshi.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <Suspense fallback={null}>
+          <HeaderShell />
+        </Suspense>
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -18,8 +18,13 @@
   --spacing-sp-12: 12px;
   --spacing-sp-16: 16px;
   --spacing-sp-24: 24px;
+  --spacing-sp-32: 32px;
+  --spacing-sp-40: 40px;
   --spacing-sp-48: 48px;
+  --spacing-sp-64: 64px;
 
+  --radius-s: 4px;
+  --radius-m: 8px;
   --radius-l: 16px;
   --radius-xl: 100px;
 }
