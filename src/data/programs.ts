@@ -5,6 +5,7 @@ export type ProgramCoach = {
 
 export type ProgramCardData = {
   id: string;
+  slug: string;
   title: string;
   description: string;
   imageSrc: string;
@@ -25,6 +26,7 @@ const coachSet = (indexes: number[]): ProgramCoach[] =>
 export const programCards: ProgramCardData[] = [
   {
     id: "rookie-hoopers",
+    slug: "rookie-hoopers",
     title: "Rookie Hoopers Program",
     description:
       "An introductory program focused on basketball basics including dribbling, passing, shooting, coordination, and teamwork.",
@@ -32,10 +34,11 @@ export const programCards: ProgramCardData[] = [
     mobileImageSrc: "/images/programs/cards/card-rookie-hoopers.png",
     coaches: coachSet([1, 2, 3]),
     tags: ["Basketball Fundamental", "Teamwork Building Skills"],
-    href: "/program-details",
+    href: "/program-details/rookie-hoopers",
   },
   {
     id: "shooting-skills-lab",
+    slug: "shooting-skills-lab",
     title: "Shooting & Skills Lab",
     description:
       "Specialized training focusing on shooting mechanics, ball control, offensive skills, and scoring techniques.",
@@ -43,10 +46,11 @@ export const programCards: ProgramCardData[] = [
     mobileImageSrc: "/images/programs/cards/card-shooting-skills.png",
     coaches: coachSet([4, 5, 1]),
     tags: ["Strengthen Awareness", "Enhance Ball Handling"],
-    href: "/program-details",
+    href: "/program-details/shooting-skills-lab",
   },
   {
     id: "junior-skills",
+    slug: "junior-skills",
     title: "Junior Skills Development",
     description:
       "Structured training sessions designed to strengthen core skills, court awareness, and basketball fundamentals for developing young athletes.",
@@ -54,10 +58,11 @@ export const programCards: ProgramCardData[] = [
     mobileImageSrc: "/images/programs/cards/card-junior-skills.png",
     coaches: coachSet([2, 3, 4]),
     tags: ["Core Skill Development", "Improved Court Awareness"],
-    href: "/program-details",
+    href: "/program-details/junior-skills",
   },
   {
     id: "girls-academy",
+    slug: "girls-academy",
     title: "Girls Basketball Academy",
     description:
       "A dedicated training environment supporting female athletes in developing basketball skills, teamwork, and confidence.",
@@ -65,10 +70,11 @@ export const programCards: ProgramCardData[] = [
     mobileImageSrc: "/images/programs/cards/card-girls-academy.png",
     coaches: coachSet([5, 1, 2]),
     tags: ["Team Leadership", "Competitive Mindset Development"],
-    href: "/program-details",
+    href: "/program-details/girls-academy",
   },
   {
     id: "game-strategy",
+    slug: "game-strategy",
     title: "Game Strategy & Scrimmage",
     description:
       "Game-focused training sessions including scrimmages, tactical strategies, and team coordination drills in realistic scenarios.",
@@ -76,10 +82,11 @@ export const programCards: ProgramCardData[] = [
     mobileImageSrc: "/images/programs/cards/card-game-strategy.png",
     coaches: coachSet([3, 4, 5]),
     tags: ["Team Coordination", "Tactical Decision Making"],
-    href: "/program-details",
+    href: "/program-details/game-strategy",
   },
   {
     id: "boys-competitive",
+    slug: "boys-competitive",
     title: "Boys Competitive Program",
     description:
       "Advanced training program designed for competitive athletes preparing for tournaments and league competitions.",
@@ -87,7 +94,7 @@ export const programCards: ProgramCardData[] = [
     mobileImageSrc: "/images/programs/cards/card-boys-competitive.png",
     coaches: coachSet([1, 3, 5]),
     tags: ["Game Performance", "Competitive Readiness"],
-    href: "/program-details",
+    href: "/program-details/boys-competitive",
   },
 ];
 

@@ -8,22 +8,40 @@ type PageHeroProps = {
   label: string;
   description: string;
   imageSrc: string;
+  mobileImageSrc?: string;
 };
 
-/* Figma Top Section 109:3668 (Programs) and 98:3137 (About).
-   The shared site Header is absolute and overlays this card, so the card sits at
-   the top of the page with no page-level offset. */
-export function PageHero({ title, label, description, imageSrc }: PageHeroProps) {
+/* Figma Top Section 109:3668 (Programs), 98:3137 (About) and 115:1744
+   (Program Details). The shared site Header is absolute and overlays this card,
+   so the card sits at the top of the page with no page-level offset. */
+export function PageHero({
+  title,
+  label,
+  description,
+  imageSrc,
+  mobileImageSrc,
+}: PageHeroProps) {
   return (
     <Container>
       <div className="relative isolate overflow-hidden rounded-[var(--radius-m)] bg-champion-blue lg:rounded-[var(--radius-l)]">
+        {mobileImageSrc && (
+          <Image
+            src={mobileImageSrc}
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1023px) 100vw, 0px"
+            className="object-cover object-bottom lg:hidden"
+            aria-hidden
+          />
+        )}
         <Image
           src={imageSrc}
           alt=""
           fill
           priority
-          sizes="(max-width: 1023px) 100vw, 1408px"
-          className="object-cover object-bottom"
+          sizes="(max-width: 1023px) 0px, 1408px"
+          className={`object-cover object-bottom ${mobileImageSrc ? "hidden lg:block" : ""}`}
           aria-hidden
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-50% to-black/40" />

@@ -57,9 +57,16 @@ function Field({ field }: { field: HomeCtaField }) {
   );
 }
 
-export function CTA() {
-  const { label, title, description, buttonLabel, backgroundSrc, mobileBackgroundSrc, fields } =
-    homeCtaSection;
+type CTAProps = {
+  backgroundSrc?: string;
+  mobileBackgroundSrc?: string;
+};
+
+export function CTA({
+  backgroundSrc = homeCtaSection.backgroundSrc,
+  mobileBackgroundSrc = homeCtaSection.mobileBackgroundSrc,
+}: CTAProps) {
+  const { label, title, description, buttonLabel, fields } = homeCtaSection;
 
   return (
     <Container>

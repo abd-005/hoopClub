@@ -41,7 +41,7 @@ function SocialProof({ compact = false }: { compact?: boolean }) {
 function CtaLink({ compact = false }: { compact?: boolean }) {
   return (
     <Link
-      href="/program-details"
+      href="/program-details/shooting-skills-lab"
       className={`inline-flex items-center justify-center rounded-[var(--radius-xl)] bg-ice-white text-jet-black transition-colors hover:bg-electric-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black ${
         compact ? "gap-sp-8 py-sp-8 pl-sp-16 pr-sp-8" : "gap-sp-12 py-sp-8 pl-sp-24 pr-sp-8"
       }`}
