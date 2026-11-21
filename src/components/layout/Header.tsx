@@ -34,8 +34,13 @@ export function Header() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, []);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === "/programs") {
+      return pathname === href || pathname.startsWith("/program-details/");
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header className="absolute inset-x-0 top-0 z-50 pt-sp-16 text-ice-white lg:pt-sp-48">

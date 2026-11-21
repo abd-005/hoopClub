@@ -14,13 +14,7 @@ export function PageCta({ backgroundSrc = pageCta.backgroundSrc }: { backgroundS
     <Container>
       <div className="relative isolate flex min-h-[440px] items-center justify-center overflow-hidden rounded-[var(--radius-l)] bg-champion-blue p-sp-16 lg:min-h-[650px] lg:p-sp-48">
         <div
-          className="pointer-events-none absolute"
-          style={{
-            width: "176.4%",
-            height: "254.31%",
-            left: "-28.83%",
-            top: "-78.62%",
-          }}
+          className="pointer-events-none absolute left-[-28.83%] top-[-78.62%] h-[254.31%] w-[176.4%]"
           aria-hidden
         >
           <Image

@@ -9,18 +9,20 @@ import { Label } from "@/components/ui/Label";
 import { Section } from "@/components/ui/Section";
 import { homeFaqSection, type HomeFaqItem } from "@/data/home";
 
-function FaqRow({
+export function FaqRow({
   item,
   index,
   open,
   onToggle,
+  idPrefix = "faq",
 }: {
   item: HomeFaqItem;
   index: number;
   open: boolean;
   onToggle: () => void;
+  idPrefix?: string;
 }) {
-  const panelId = `faq-panel-${index}`;
+  const panelId = `${idPrefix}-panel-${index}`;
 
   return (
     <div className="rounded-[var(--radius-m)] bg-ice-white p-sp-16 lg:p-sp-24">

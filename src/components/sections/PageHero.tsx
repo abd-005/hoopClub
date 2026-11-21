@@ -9,6 +9,8 @@ type PageHeroProps = {
   description: string;
   imageSrc: string;
   mobileImageSrc?: string;
+  className?: string;
+  sectionClassName?: string;
 };
 
 /* Figma Top Section 109:3668 (Programs), 98:3137 (About) and 115:1744
@@ -20,10 +22,14 @@ export function PageHero({
   description,
   imageSrc,
   mobileImageSrc,
+  className = "",
+  sectionClassName = "",
 }: PageHeroProps) {
   return (
     <Container>
-      <div className="relative isolate overflow-hidden rounded-[var(--radius-m)] bg-champion-blue lg:rounded-[var(--radius-l)]">
+      <div
+        className={`relative isolate overflow-hidden rounded-[var(--radius-m)] bg-champion-blue lg:rounded-[var(--radius-l)] ${className}`.trim()}
+      >
         {mobileImageSrc && (
           <Image
             src={mobileImageSrc}
@@ -46,7 +52,9 @@ export function PageHero({
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-50% to-black/40" />
 
-        <Section className="relative z-10 flex min-h-[340px] flex-col pb-sp-16 pt-[68px] lg:h-[650px] lg:min-h-0 lg:pb-sp-48 lg:pt-[144px]">
+        <Section
+          className={`relative z-10 flex min-h-[340px] flex-col pb-sp-16 pt-[68px] lg:h-[650px] lg:min-h-0 lg:pb-sp-48 lg:pt-[144px] ${sectionClassName}`.trim()}
+        >
           <h1 className="type-h1 whitespace-pre-line text-ice-white lg:hidden">{title}</h1>
 
           <div className="mt-auto hidden w-full items-end justify-between gap-sp-48 lg:flex">
