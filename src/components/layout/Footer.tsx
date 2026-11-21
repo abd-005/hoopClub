@@ -78,16 +78,37 @@ export function Footer() {
 
               <div className="flex min-w-0 flex-1 flex-col justify-between py-sp-6">
                 <div className="flex flex-col gap-sp-12 lg:gap-sp-16">
-                  <Link href="/" aria-label="HoopClub home" className="shrink-0">
+                  <Link href="/" aria-label="HoopClub home" className="flex shrink-0 items-center gap-sp-8 lg:gap-sp-12">
                     <Image
-                      src="/logos/hoopclub-logo.svg"
+                      src="/images/footer/footer-logo-mark-mobile.svg"
                       alt=""
-                      width={192}
-                      height={40}
-                      className="block h-[16px] w-[74px] lg:h-[28px] lg:w-[135px]"
+                      width={16}
+                      height={16}
+                      className="block size-[16px] lg:hidden"
+                    />
+                    <Image
+                      src="/images/footer/footer-logo-text-mobile.svg"
+                      alt="HoopClub"
+                      width={74}
+                      height={16}
+                      className="block h-[16px] w-[74px] lg:hidden"
+                    />
+                    <Image
+                      src="/images/footer/footer-logo-mark-desktop.svg"
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="hidden size-[24px] lg:block"
+                    />
+                    <Image
+                      src="/images/footer/footer-logo-text-desktop.svg"
+                      alt="HoopClub"
+                      width={111}
+                      height={24}
+                      className="hidden h-[24px] w-[111px] lg:block"
                     />
                   </Link>
-                  <p className="type-t1 text-jet-black lg:text-[32px] lg:leading-[1.4]">
+                  <p className="footer-tagline text-jet-black">
                     Building athletes through structured training and competitive development.
                   </p>
                 </div>

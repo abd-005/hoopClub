@@ -1,14 +1,29 @@
-import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
+import type { Metadata } from "next";
+import { Achievements } from "@/components/about/Achievements";
+import { Coaches } from "@/components/about/Coaches";
+import { Courts } from "@/components/about/Courts";
+import { Story } from "@/components/about/Story";
+import { VisionMission } from "@/components/about/VisionMission";
+import { PageCta } from "@/components/sections/PageCta";
+import { PageHero } from "@/components/sections/PageHero";
+import { aboutHero } from "@/data/about";
+
+export const metadata: Metadata = {
+  title: "About | HoopClub Basketball Academy",
+  description:
+    "Learn about HoopClub Basketball Academy — our vision, mission, story, coaching crew, achievements, and training courts.",
+};
 
 export default function AboutPage() {
   return (
-    <main className="flex-1 bg-jet-black pt-sp-64 text-ice-white lg:pt-[136px]">
-      <Container>
-        <Section className="min-h-[60vh]">
-          <h1 className="type-h1">About</h1>
-        </Section>
-      </Container>
+    <main className="flex flex-1 flex-col gap-sp-32 bg-sky-blue pb-sp-48 lg:gap-[80px] lg:pb-[80px]">
+      <PageHero {...aboutHero} />
+      <VisionMission />
+      <Story />
+      <PageCta />
+      <Coaches />
+      <Achievements />
+      <Courts />
     </main>
   );
 }

@@ -30,10 +30,12 @@ function Coaches({ coaches, size, overlap }: { coaches: ProgramCoach[]; size: nu
 
 function Tags({ tags, mobile }: { tags: [string, string]; mobile?: boolean }) {
   return (
-    <div className={`flex w-full items-center ${mobile ? "gap-sp-8" : "gap-sp-12"}`}>
-      <p className={`${mobile ? "type-t3" : "type-t1"} whitespace-nowrap text-jet-black`}>{tags[0]}</p>
+    <div
+      className={`flex w-full flex-wrap items-center gap-y-sp-4 ${mobile ? "gap-x-sp-8" : "gap-x-sp-12"}`}
+    >
+      <p className="type-t3 whitespace-nowrap text-jet-black">{tags[0]}</p>
       <span aria-hidden="true" className="inline-block size-[6px] shrink-0 rounded-full bg-champion-blue" />
-      <p className={`${mobile ? "type-t3" : "type-t1"} whitespace-nowrap text-jet-black`}>{tags[1]}</p>
+      <p className="type-t3 whitespace-nowrap text-jet-black">{tags[1]}</p>
     </div>
   );
 }
@@ -59,7 +61,10 @@ export function ProgramCard({ program, className = "" }: ProgramCardProps) {
   ];
 
   return (
-    <article className={`group relative ${className}`.trim()}>
+    <Link
+      href={href}
+      className={`group relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 ${className}`.trim()}
+    >
       {/* Mobile */}
       <div className="flex w-full flex-col gap-sp-12 lg:hidden">
         <div className="relative h-[200px] w-full overflow-hidden rounded-[var(--radius-m)]">
@@ -116,7 +121,7 @@ export function ProgramCard({ program, className = "" }: ProgramCardProps) {
                 <Coaches coaches={hoverCoaches} size={24} overlap={4} />
               </div>
             </div>
-            <p className="type-t1 text-steel-gray group-hover:text-carbon-gray">
+            <p className="type-t3 text-steel-gray group-hover:text-carbon-gray">
               <span className="group-hover:hidden">{description}</span>
               <span className="hidden group-hover:inline">{hoverDescription ?? description}</span>
             </p>
@@ -126,9 +131,8 @@ export function ProgramCard({ program, className = "" }: ProgramCardProps) {
             <Tags tags={tags} />
           </div>
 
-          <Link
-            href={href}
-            className="hidden w-full items-center justify-between rounded-[var(--radius-xl)] bg-ice-white py-sp-6 pl-sp-16 pr-sp-6 text-jet-black transition-colors hover:bg-electric-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 group-hover:flex"
+          <span
+            className="hidden w-full items-center justify-between rounded-[var(--radius-xl)] bg-ice-white py-sp-6 pl-sp-16 pr-sp-6 text-jet-black transition-colors group-hover:flex"
           >
             <span className="type-t2 whitespace-nowrap">View Program Details</span>
             <span
@@ -137,9 +141,9 @@ export function ProgramCard({ program, className = "" }: ProgramCardProps) {
             >
               <Icon name="arrow-up-right" size={16} />
             </span>
-          </Link>
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

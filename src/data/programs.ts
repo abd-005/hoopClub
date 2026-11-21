@@ -17,24 +17,32 @@ export type ProgramCardData = {
   href: string;
 };
 
+const coachSet = (indexes: number[]): ProgramCoach[] =>
+  indexes.map((index) => ({ src: `/images/home/program/coach-${index}.png`, alt: "Coach" }));
+
+/* Figma Programs page 109:3981. Card order follows the design's top row
+   (Rookie, Shooting & Skills, Junior) then bottom row (Girls, Game Strategy, Boys). */
 export const programCards: ProgramCardData[] = [
   {
     id: "rookie-hoopers",
     title: "Rookie Hoopers Program",
     description:
       "An introductory program focused on basketball basics including dribbling, passing, shooting, coordination, and teamwork.",
-    imageSrc: "/images/home/program/card-default.png",
-    mobileImageSrc: "/images/home/program/card-mobile.png",
-    hoverImageSrc: "/images/home/program/card-hover.png",
-    hoverTitle: "Shooting & Skills Lab",
-    hoverDescription:
-      "Specialized training focusing on shooting mechanics, ball control, offensive skills, and scoring techniques.",
-    coaches: [
-      { src: "/images/home/program/coach-1.png", alt: "Coach" },
-      { src: "/images/home/program/coach-2.png", alt: "Coach" },
-      { src: "/images/home/program/coach-3.png", alt: "Coach" },
-    ],
+    imageSrc: "/images/programs/cards/card-rookie-hoopers.png",
+    mobileImageSrc: "/images/programs/cards/card-rookie-hoopers.png",
+    coaches: coachSet([1, 2, 3]),
     tags: ["Basketball Fundamental", "Teamwork Building Skills"],
+    href: "/program-details",
+  },
+  {
+    id: "shooting-skills-lab",
+    title: "Shooting & Skills Lab",
+    description:
+      "Specialized training focusing on shooting mechanics, ball control, offensive skills, and scoring techniques.",
+    imageSrc: "/images/programs/cards/card-shooting-skills.png",
+    mobileImageSrc: "/images/programs/cards/card-shooting-skills.png",
+    coaches: coachSet([4, 5, 1]),
+    tags: ["Strengthen Awareness", "Enhance Ball Handling"],
     href: "/program-details",
   },
   {
@@ -42,18 +50,59 @@ export const programCards: ProgramCardData[] = [
     title: "Junior Skills Development",
     description:
       "Structured training sessions designed to strengthen core skills, court awareness, and basketball fundamentals for developing young athletes.",
-    imageSrc: "/images/home/program/card-mobile.png",
-    mobileImageSrc: "/images/home/program/card-mobile.png",
-    hoverImageSrc: "/images/home/program/card-hover.png",
-    hoverTitle: "Shooting & Skills Lab",
-    hoverDescription:
-      "Specialized training focusing on shooting mechanics, ball control, offensive skills, and scoring techniques.",
-    coaches: [
-      { src: "/images/home/program/coach-1.png", alt: "Coach" },
-      { src: "/images/home/program/coach-2.png", alt: "Coach" },
-      { src: "/images/home/program/coach-3.png", alt: "Coach" },
-    ],
+    imageSrc: "/images/programs/cards/card-junior-skills.png",
+    mobileImageSrc: "/images/programs/cards/card-junior-skills.png",
+    coaches: coachSet([2, 3, 4]),
     tags: ["Core Skill Development", "Improved Court Awareness"],
     href: "/program-details",
   },
+  {
+    id: "girls-academy",
+    title: "Girls Basketball Academy",
+    description:
+      "A dedicated training environment supporting female athletes in developing basketball skills, teamwork, and confidence.",
+    imageSrc: "/images/programs/cards/card-girls-academy.png",
+    mobileImageSrc: "/images/programs/cards/card-girls-academy.png",
+    coaches: coachSet([5, 1, 2]),
+    tags: ["Team Leadership", "Competitive Mindset Development"],
+    href: "/program-details",
+  },
+  {
+    id: "game-strategy",
+    title: "Game Strategy & Scrimmage",
+    description:
+      "Game-focused training sessions including scrimmages, tactical strategies, and team coordination drills in realistic scenarios.",
+    imageSrc: "/images/programs/cards/card-game-strategy.png",
+    mobileImageSrc: "/images/programs/cards/card-game-strategy.png",
+    coaches: coachSet([3, 4, 5]),
+    tags: ["Team Coordination", "Tactical Decision Making"],
+    href: "/program-details",
+  },
+  {
+    id: "boys-competitive",
+    title: "Boys Competitive Program",
+    description:
+      "Advanced training program designed for competitive athletes preparing for tournaments and league competitions.",
+    imageSrc: "/images/programs/cards/card-boys-competitive.png",
+    mobileImageSrc: "/images/programs/cards/card-boys-competitive.png",
+    coaches: coachSet([1, 3, 5]),
+    tags: ["Game Performance", "Competitive Readiness"],
+    href: "/program-details",
+  },
 ];
+
+export const programsPage = {
+  hero: {
+    title: "Basketball\nSkills Programs",
+    label: "HOOPCLUB PROGRAM",
+    description:
+      "Explore HoopClub programs designed to build basketball skills, confidence, and experience.",
+    imageSrc: "/images/programs/hero/hero.png",
+  },
+  section: {
+    label: "ALL PROGRAMS",
+    title: "Programs for Every Athlete",
+    description:
+      "Our training programs support athletes at different stages, from fundamentals to competitive basketball.",
+  },
+};

@@ -61,8 +61,10 @@ body {
 .type-t3 { font-size: 14px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
 .type-t4 { font-size: 12px; line-height: 1.5; font-weight: 500; letter-spacing: 0; }
 .type-t5 { font-size: 12px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.footer-tagline { font-size: 16px; line-height: 1.5; font-weight: 400; }
 
 @media (min-width: 1024px) {
+  .footer-tagline { font-size: 32px; line-height: 1.4; }
   .type-h1 { font-size: 92px; }
   .type-h2 { font-size: 52px; }
   .type-h3 { font-size: 40px; }

@@ -43,16 +43,24 @@ export function Header() {
         <Section>
           <div className="hidden items-center gap-sp-24 lg:flex">
             <nav aria-label="Primary" className="flex flex-1 items-center gap-sp-24">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className="type-t1 whitespace-nowrap text-ice-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`type-t1 whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black ${
+                      active
+                        ? "rounded-[var(--radius-xl)] bg-ice-white px-sp-16 py-sp-6 text-jet-black"
+                        : "text-ice-white"
+                    }`}
+                    style={active ? { fontSize: 16, fontWeight: 500 } : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </nav>
 
             <Link href="/" aria-label="HoopClub home" className="shrink-0">
