@@ -28,15 +28,15 @@ export function HeroAnimator({
       const copy = root.querySelector("[data-hero-copy]");
       const scrollHint = root.querySelector("[data-hero-scroll]");
 
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      const tl = gsap.timeline({ defaults: { ease: "expo.out", force3D: true } });
 
       if (bg.length) {
         tl.from(
           bg,
           {
-            scale: 1.04,
+            scale: 1.05,
             opacity: 0.85,
-            duration: 0.8,
+            duration: 1.4,
             clearProps: "transform,opacity",
           },
           0,
@@ -47,12 +47,12 @@ export function HeroAnimator({
         tl.from(
           heading,
           {
-            y: 28,
+            y: 32,
             opacity: 0,
-            duration: 0.8,
+            duration: 1.25,
             clearProps: "transform,opacity",
           },
-          0.08,
+          0.12,
         );
       }
 
@@ -60,23 +60,24 @@ export function HeroAnimator({
         tl.from(
           ball,
           {
-            scale: 1.04,
-            y: 28,
+            scale: 1.05,
+            y: 36,
             opacity: 0,
-            duration: 0.85,
+            duration: 1.35,
             clearProps: "transform,opacity",
           },
-          0.12,
+          0.18,
         );
 
         gsap.to(ball, {
-          y: -24,
+          y: -26,
           ease: "none",
+          force3D: true,
           scrollTrigger: {
             trigger: root,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            scrub: 1.2,
           },
         });
       }
@@ -85,12 +86,12 @@ export function HeroAnimator({
         tl.from(
           card,
           {
-            y: 20,
+            y: 24,
             opacity: 0,
-            duration: 0.65,
+            duration: 1.05,
             clearProps: "transform,opacity",
           },
-          0.22,
+          0.32,
         );
       }
 
@@ -98,12 +99,12 @@ export function HeroAnimator({
         tl.from(
           copy,
           {
-            y: 20,
+            y: 24,
             opacity: 0,
-            duration: 0.65,
+            duration: 1.05,
             clearProps: "transform,opacity",
           },
-          0.28,
+          0.4,
         );
       }
 
@@ -111,12 +112,12 @@ export function HeroAnimator({
         tl.from(
           scrollHint,
           {
-            y: 12,
+            y: 14,
             opacity: 0,
-            duration: 0.5,
+            duration: 0.9,
             clearProps: "transform,opacity",
           },
-          0.38,
+          0.55,
         );
       }
     });

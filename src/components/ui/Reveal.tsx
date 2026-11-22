@@ -20,7 +20,7 @@ export function Reveal({
   className = "",
   delay = 0,
   staggerSelector,
-  stagger = 0.08,
+  stagger = 0.1,
   y = 24,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,10 +38,11 @@ export function Reveal({
       gsap.from(list, {
         y,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.95,
         delay,
         stagger: staggerSelector ? stagger : 0,
-        ease: "power3.out",
+        ease: "expo.out",
+        force3D: true,
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: el,

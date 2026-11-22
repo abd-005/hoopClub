@@ -21,9 +21,9 @@ export function ScrollDownButton({ compact = false }: { compact?: boolean }) {
     <motion.button
       type="button"
       onClick={handleClick}
-      whileHover={prefersReduced ? undefined : { y: 2 }}
+      whileHover={prefersReduced ? undefined : { y: 3 }}
       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className={`group inline-flex cursor-pointer items-center rounded-[var(--radius-xl)] text-ice-white transition-opacity duration-200 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black ${
         compact ? "gap-sp-6" : "gap-sp-8"
       }`}
