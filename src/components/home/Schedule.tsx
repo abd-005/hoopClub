@@ -97,6 +97,7 @@ export function Schedule() {
                 </div>
 
                 <Button
+                  href="/contact"
                   variant="secondary"
                   size="compact"
                   className={`shrink-0 ${day.highlighted ? "bg-ice-white!" : "bg-champion-blue"}`}

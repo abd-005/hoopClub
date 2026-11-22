@@ -145,6 +145,7 @@ export function ScheduleMobile({
             <div className="flex items-end justify-between gap-sp-24">
               <MobileScheduleMeta day={day} />
               <Button
+                href="/contact"
                 variant="secondary"
                 size="compact"
                 className={`relative z-10 ${isHighlighted ? "bg-ice-white!" : "bg-champion-blue"}`}
