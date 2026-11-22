@@ -176,7 +176,7 @@ export function Events() {
                     aria-hidden
                   />
                 </div>
-                <Button variant="secondary" className="shrink-0">
+                <Button variant="secondary" href="/contact" className="shrink-0">
                   {buttonLabel}
                 </Button>
               </div>

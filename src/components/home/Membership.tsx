@@ -102,6 +102,7 @@ function PlanCard({
         </div>
         <Button
           variant="secondary"
+          href="/contact"
           className={`w-full ${highlighted ? "bg-ice-white!" : ""}`}
         >
           <span className="lg:hidden">{mobileButtonLabel}</span>
