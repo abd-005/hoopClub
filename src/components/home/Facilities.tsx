@@ -15,6 +15,7 @@ export function Facilities() {
     imageSrc: featured.imageSrc,
     detailImageSrc: featured.imageSrc,
     mobileImageSrc: featured.mobileImageSrc,
+    imageClassName: "object-fill",
     iconSrc: featured.iconSrc,
     points: featured.points,
   };
@@ -28,6 +29,7 @@ export function Facilities() {
       imageSrc: preview.imageSrc,
       detailImageSrc: preview.imageSrc,
       mobileImageSrc: preview.imageSrc,
+      imageClassName: "object-cover object-[60%_100%]",
       iconSrc: featured.iconSrc,
       points: [],
     }));
@@ -39,6 +41,8 @@ export function Facilities() {
     title: preview.title,
     description: preview.description,
     imageSrc: preview.imageSrc,
+    imageClassName:
+      preview.name === "Indoor" ? "object-cover object-[60%_100%]" : "object-fill",
     points: [],
   }));
 

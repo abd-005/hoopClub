@@ -9,7 +9,15 @@ import type { HomeScheduleDay } from "@/data/home";
 const LOCATION_ICON_MOBILE = "/images/home/schedule/location-mobile.svg";
 const PAGE_SIZE = 3;
 
-function MobileScheduleMeta({ day }: { day: HomeScheduleDay }) {
+function MobileScheduleMeta({
+  day,
+  highlighted,
+}: {
+  day: HomeScheduleDay;
+  highlighted: boolean;
+}) {
+  const textTone = highlighted ? "text-carbon-gray" : "text-steel-gray";
+
   return (
     <div className="flex flex-col items-start gap-sp-6">
       <span className="inline-flex items-center gap-sp-8">
@@ -21,26 +29,34 @@ function MobileScheduleMeta({ day }: { day: HomeScheduleDay }) {
           className="size-[12px] shrink-0"
           aria-hidden
         />
-        <span className="type-t5 whitespace-nowrap text-steel-gray">{day.location}</span>
+        <span className={`type-t5 whitespace-nowrap ${textTone}`}>{day.location}</span>
       </span>
       {day.sessions.map((session) => (
         <span key={session.time} className="inline-flex items-center gap-sp-8">
-          <Icon name="clock" size={12} className="text-steel-gray" />
-          <span className="type-t5 whitespace-nowrap text-steel-gray">{session.time}</span>
+          <Icon name="clock" size={12} className={textTone} />
+          <span className={`type-t5 whitespace-nowrap ${textTone}`}>{session.time}</span>
         </span>
       ))}
     </div>
   );
 }
 
-function MobileSessionTitles({ day }: { day: HomeScheduleDay }) {
+function MobileSessionTitles({
+  day,
+  highlighted,
+}: {
+  day: HomeScheduleDay;
+  highlighted: boolean;
+}) {
   return (
     <span className="flex flex-col items-start gap-sp-4">
       {day.sessions.map((session) => (
         <span key={session.title} className="flex items-center gap-sp-8">
           <span
             aria-hidden="true"
-            className="inline-block size-[5px] shrink-0 rounded-full bg-champion-blue"
+            className={`inline-block size-[5px] shrink-0 rounded-full ${
+              highlighted ? "bg-ice-white" : "bg-champion-blue"
+            }`}
           />
           <span className="type-t2 whitespace-nowrap text-jet-black">{session.title}</span>
         </span>
@@ -126,7 +142,7 @@ export function ScheduleMobile({
               >
                 {day.day}
               </span>
-              <MobileSessionTitles day={day} />
+              <MobileSessionTitles day={day} highlighted={isHighlighted} />
             </button>
 
             {isHighlighted && (
@@ -143,7 +159,7 @@ export function ScheduleMobile({
             )}
 
             <div className="flex items-end justify-between gap-sp-24">
-              <MobileScheduleMeta day={day} />
+              <MobileScheduleMeta day={day} highlighted={isHighlighted} />
               <Button
                 href="/contact"
                 variant="secondary"

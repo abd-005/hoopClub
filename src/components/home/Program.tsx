@@ -12,7 +12,7 @@ function SlideButtons() {
         type="button"
         aria-label="Previous"
         disabled
-        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-sky-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 lg:size-[40px]"
+        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-sky-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 disabled:cursor-not-allowed lg:size-[40px]"
       >
         <span className="inline-flex lg:hidden">
           <Icon name="chevron-left" size={12} />
@@ -25,7 +25,7 @@ function SlideButtons() {
         type="button"
         aria-label="Next"
         disabled
-        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 lg:size-[40px]"
+        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 disabled:cursor-not-allowed lg:size-[40px]"
       >
         <span className="inline-flex lg:hidden">
           <Icon name="chevron-right" size={12} />
@@ -59,7 +59,7 @@ export function Program() {
                 alt={featured.title}
                 fill
                 sizes="(max-width: 1023px) 342px, 0px"
-                className="object-cover object-bottom"
+                className="object-fill"
               />
             </div>
             <div className="flex flex-col gap-sp-8">
@@ -101,7 +101,7 @@ export function Program() {
                     alt=""
                     fill
                     sizes="20vw"
-                    className="object-cover object-bottom"
+                    className="object-fill"
                     aria-hidden
                   />
                 </div>
@@ -110,7 +110,7 @@ export function Program() {
               <div className="flex flex-col gap-sp-24">
                 <div className="flex flex-col gap-sp-4">
                   <div className="flex items-center gap-sp-12">
-                    <Icon name="star" size={24} />
+                    <Icon name="star" size={24} className="text-electric-orange" />
                     <p className="type-h5 text-jet-black">{rating.value}</p>
                   </div>
                   <p className="type-t3 text-carbon-gray">{rating.label}</p>
@@ -133,7 +133,7 @@ export function Program() {
                 alt={featured.title}
                 fill
                 sizes="33vw"
-                className="object-cover object-bottom"
+                className="object-fill"
               />
             </div>
 
@@ -153,7 +153,7 @@ export function Program() {
                     alt=""
                     fill
                     sizes="20vw"
-                    className="object-cover object-bottom"
+                    className="object-fill"
                     aria-hidden
                   />
                 </div>

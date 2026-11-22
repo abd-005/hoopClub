@@ -9,6 +9,10 @@ import { homeScheduleSection, type HomeScheduleDay } from "@/data/home";
 const LOCATION_ICON_DESKTOP = "/images/home/schedule/location-desktop.svg";
 
 function ScheduleMeta({ day }: { day: HomeScheduleDay }) {
+  const textTone = day.highlighted
+    ? "text-carbon-gray"
+    : "text-steel-gray group-hover:text-carbon-gray";
+
   return (
     <div className="flex flex-wrap items-center gap-x-sp-24 gap-y-sp-8">
       <span className="inline-flex items-center gap-sp-8">
@@ -20,20 +24,12 @@ function ScheduleMeta({ day }: { day: HomeScheduleDay }) {
           className="size-[18px] shrink-0"
           aria-hidden
         />
-        <span
-          className={`type-t3 whitespace-nowrap text-steel-gray ${day.highlighted ? "text-carbon-gray" : ""}`}
-        >
-          {day.location}
-        </span>
+        <span className={`type-t3 whitespace-nowrap ${textTone}`}>{day.location}</span>
       </span>
       {day.sessions.map((session) => (
         <span key={session.time} className="inline-flex items-center gap-sp-8">
-          <Icon name="clock" size={18} className="text-steel-gray" />
-          <span
-            className={`type-t3 whitespace-nowrap text-steel-gray ${day.highlighted ? "text-carbon-gray" : ""}`}
-          >
-            {session.time}
-          </span>
+          <Icon name="clock" size={18} className={textTone} />
+          <span className={`type-t3 whitespace-nowrap ${textTone}`}>{session.time}</span>
         </span>
       ))}
     </div>
@@ -49,7 +45,12 @@ function SessionTitles({ day }: { day: HomeScheduleDay }) {
             {session.title}
           </span>
           {index < day.sessions.length - 1 && (
-            <span aria-hidden="true" className="inline-block size-[8px] rounded-full bg-champion-blue" />
+            <span
+              aria-hidden="true"
+              className={`inline-block size-[8px] rounded-full ${
+                day.highlighted ? "bg-ice-white" : "bg-champion-blue group-hover:bg-ice-white"
+              }`}
+            />
           )}
         </span>
       ))}

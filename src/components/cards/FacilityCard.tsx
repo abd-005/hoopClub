@@ -8,6 +8,7 @@ export type FacilityCardData = {
   imageSrc: string;
   detailImageSrc?: string;
   mobileImageSrc?: string;
+  imageClassName?: string;
   iconName?: Parameters<typeof Icon>[0]["name"];
   iconSrc?: string;
   points: string[];
@@ -20,7 +21,18 @@ type FacilityCardProps = {
 };
 
 export function FacilityCard({ facility, className = "", variant = "preview" }: FacilityCardProps) {
-  const { label, title, description, imageSrc, detailImageSrc, mobileImageSrc, iconName = "basketball-court", iconSrc, points } = facility;
+  const {
+    label,
+    title,
+    description,
+    imageSrc,
+    detailImageSrc,
+    mobileImageSrc,
+    imageClassName = "object-cover object-bottom",
+    iconName = "basketball-court",
+    iconSrc,
+    points,
+  } = facility;
 
   if (variant === "detail") {
     return (
@@ -33,14 +45,14 @@ export function FacilityCard({ facility, className = "", variant = "preview" }: 
             alt={title}
             fill
             sizes="(max-width: 1023px) 342px, 40vw"
-            className="object-cover object-bottom lg:hidden"
+            className={`${imageClassName} lg:hidden`}
           />
           <Image
             src={detailImageSrc ?? imageSrc}
             alt=""
             fill
             sizes="(min-width: 1024px) 40vw, 0px"
-            className="hidden object-cover object-bottom lg:block"
+            className={`hidden ${imageClassName} lg:block`}
             aria-hidden
           />
         </div>
@@ -51,8 +63,12 @@ export function FacilityCard({ facility, className = "", variant = "preview" }: 
                 <Image src={iconSrc} alt="" width={20} height={20} className="size-[16px] lg:size-[20px]" />
               ) : (
                 <>
-                  <Icon name={iconName} size={16} className="lg:hidden" />
-                  <Icon name={iconName} size={20} className="hidden lg:block" />
+                  <span className="inline-flex lg:hidden">
+                    <Icon name={iconName} size={16} />
+                  </span>
+                  <span className="hidden lg:inline-flex">
+                    <Icon name={iconName} size={20} />
+                  </span>
                 </>
               )}
             </div>
@@ -65,8 +81,12 @@ export function FacilityCard({ facility, className = "", variant = "preview" }: 
             {points.map((point) => (
               <li key={point} className="flex items-start gap-sp-16 lg:items-center">
                 <span className="mt-sp-4 inline-flex size-[16px] shrink-0 items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue lg:mt-0 lg:size-[18px]">
-                  <Icon name="checked" size={8} className="text-jet-black lg:hidden" />
-                  <Icon name="checked" size={10} className="hidden text-jet-black lg:block" />
+                  <span className="inline-flex text-jet-black lg:hidden">
+                    <Icon name="checked" size={8} />
+                  </span>
+                  <span className="hidden text-jet-black lg:inline-flex">
+                    <Icon name="checked" size={10} />
+                  </span>
                 </span>
                 <span className="type-t3 text-jet-black lg:text-[16px]">{point}</span>
               </li>
@@ -84,7 +104,7 @@ export function FacilityCard({ facility, className = "", variant = "preview" }: 
         alt={label}
         fill
         sizes="(max-width: 1023px) 50vw, 20vw"
-        className="object-cover object-bottom"
+        className={imageClassName}
       />
       <div className="absolute inset-0 bg-black/0 transition-colors duration-200 lg:group-hover:bg-black/10" />
       <div className="absolute left-sp-16 top-sp-16">
