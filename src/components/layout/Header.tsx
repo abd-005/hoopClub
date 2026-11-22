@@ -43,7 +43,7 @@ export function Header() {
   };
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50 pt-sp-16 text-ice-white lg:pt-sp-48">
+    <header className="absolute inset-x-0 top-0 z-50 pt-sp-24 text-ice-white lg:pt-sp-48">
       <Container>
         <Section>
           <div className="hidden items-center gap-sp-24 lg:flex">

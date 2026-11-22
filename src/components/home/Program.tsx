@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Label } from "@/components/ui/Label";
-import { Section } from "@/components/ui/Section";
 import { homeProgramSection } from "@/data/home";
 
 function SlideButtons() {
@@ -33,9 +32,9 @@ export function Program() {
   const { label, title, description, featured, rating, cta } = homeProgramSection;
 
   return (
-    <Container>
-      <Section id="program" className="py-sp-24 lg:py-sp-48">
-        <div className="flex flex-col gap-sp-32 overflow-hidden rounded-[var(--radius-m)] bg-ice-white p-sp-16 lg:gap-sp-64 lg:rounded-[var(--radius-l)] lg:p-0 lg:pb-sp-48 lg:pt-[40px]">
+    <Container className="mt-sp-48 lg:mt-[80px]">
+      <section id="program">
+        <div className="flex flex-col gap-sp-32 overflow-hidden rounded-[var(--radius-m)] bg-ice-white p-sp-16 lg:gap-sp-64 lg:rounded-[var(--radius-l)] lg:px-sp-48 lg:pb-sp-48 lg:pt-[40px]">
           <div className="flex flex-col items-center gap-sp-12 text-center">
             <Label>{label}</Label>
             <h2 className="type-h2 text-jet-black">{title}</h2>
@@ -61,7 +60,7 @@ export function Program() {
               </div>
               <p className="type-t3 text-carbon-gray">{featured.description}</p>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="mt-sp-16 flex items-center justify-between">
               <Link
                 href={cta.href}
                 className="inline-flex h-[36px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue px-sp-16 text-jet-black transition-colors hover:bg-electric-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2"
@@ -133,9 +132,9 @@ export function Program() {
                 <h3 className="type-h5 text-jet-black">{featured.title}</h3>
                 <div className="flex items-center gap-sp-12">
                   <Icon name="users" size={20} />
-                  <p className="type-t1 text-jet-black">{featured.age}</p>
+                  <p className="type-t3 text-jet-black">{featured.age}</p>
                 </div>
-                <p className="type-t1 text-carbon-gray">{featured.description}</p>
+                <p className="type-t3 text-carbon-gray">{featured.description}</p>
               </div>
               <div className="flex gap-sp-24">
                 <div className="relative h-[260px] flex-1 overflow-hidden rounded-[var(--radius-l)]">
@@ -162,7 +161,7 @@ export function Program() {
             </div>
           </div>
         </div>
-      </Section>
+      </section>
     </Container>
   );
 }

@@ -53,8 +53,8 @@ export function Facilities() {
   }));
 
   return (
-    <Container>
-      <Section id="facilities" className="bg-sky-blue py-sp-32 lg:py-sp-48">
+    <Container className="mt-sp-48 lg:mt-[80px]">
+      <Section id="facilities">
         <div className="flex flex-col gap-sp-32 lg:gap-sp-48">
           <div className="flex flex-col gap-sp-12">
             <Label>{label}</Label>
@@ -87,7 +87,7 @@ export function Facilities() {
                 ))}
               </div>
               <div className="flex items-end justify-between gap-sp-16 pb-[4px]">
-                <p className="type-t1 w-[310px] text-carbon-gray">{description}</p>
+                <p className="type-t3 w-[310px] text-carbon-gray">{description}</p>
                 <SlideButtons light />
               </div>
             </div>

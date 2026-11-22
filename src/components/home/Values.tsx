@@ -12,11 +12,11 @@ import {
 
 export function Values() {
   return (
-    <Container>
-      <Section id="values" className="bg-sky-blue py-sp-48 lg:bg-transparent lg:py-sp-48">
+    <Container className="mt-sp-48 lg:mt-[80px]">
+      <Section id="values" className="bg-sky-blue lg:bg-transparent">
         <div className="flex flex-col gap-sp-32 lg:gap-sp-48">
           <div className="flex flex-col gap-sp-12 lg:flex-row lg:items-start lg:justify-between lg:gap-sp-24">
-            <div className="lg:pt-sp-8">
+            <div className="flex lg:pt-sp-8">
               <Label>CORE VALUES</Label>
             </div>
             <p className="type-h4 max-w-[867px] text-jet-black lg:flex-1">{valuesHeroCopy}</p>
@@ -34,7 +34,7 @@ export function Values() {
                 </div>
 
                 <div className="flex flex-col items-start">
-                  <div className="hidden lg:block">
+                  <div className="hidden flex-col gap-sp-4 lg:flex">
                     <p className="type-h6 text-jet-black">{valuesGrowthCard.stat.value}</p>
                     <p className="type-t5 text-steel-gray">{valuesGrowthCard.stat.label}</p>
                   </div>
@@ -57,7 +57,7 @@ export function Values() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-sp-16 lg:items-center lg:gap-0">
+              <div className="flex items-center gap-sp-16 lg:gap-0">
                 {valuesGrowthCard.categories.map((category) => (
                   <div
                     key={category.label}
@@ -114,8 +114,8 @@ export function Values() {
                 </p>
               </div>
 
-              <div className="flex items-end justify-between">
-                <p className="type-h5 text-jet-black">{valuesTeamCard.title}</p>
+              <div className="flex items-start justify-between">
+                <p className="type-h5 text-[24px] text-jet-black">{valuesTeamCard.title}</p>
                 <Icon name="teamwork" size={32} />
               </div>
             </article>

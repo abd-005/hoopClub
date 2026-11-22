@@ -1,12 +1,8 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Label } from "@/components/ui/Label";
-import { Section } from "@/components/ui/Section";
 import { homeScheduleSection, type HomeScheduleDay } from "@/data/home";
 
 const LOCATION_ICON_DESKTOP = "/images/home/schedule/location-desktop.svg";
@@ -22,7 +18,7 @@ function ScheduleMeta({
   const iconSize = mobile ? 12 : 18;
 
   return (
-    <div className={`flex flex-wrap items-center ${mobile ? "gap-x-sp-8 gap-y-sp-6" : "gap-x-sp-24 gap-y-sp-8"}`}>
+    <div className={mobile ? "flex flex-col items-start gap-sp-6" : "flex flex-wrap items-center gap-x-sp-24 gap-y-sp-8"}>
       <span className={`inline-flex items-center ${mobile ? "gap-sp-8" : "gap-sp-8"}`}>
         <Image
           src={mobile ? LOCATION_ICON_MOBILE : LOCATION_ICON_DESKTOP}
@@ -33,7 +29,7 @@ function ScheduleMeta({
           aria-hidden
         />
         <span
-          className={`whitespace-nowrap text-steel-gray ${mobile ? "type-t5" : "type-t1"} ${day.highlighted && !mobile ? "text-carbon-gray" : ""}`}
+          className={`whitespace-nowrap text-steel-gray ${mobile ? "type-t5" : "type-t3"} ${day.highlighted && !mobile ? "text-carbon-gray" : ""}`}
         >
           {day.location}
         </span>
@@ -42,7 +38,7 @@ function ScheduleMeta({
         <span key={session.time} className="inline-flex items-center gap-sp-8">
           <Icon name="clock" size={iconSize} className={mobile ? "text-steel-gray" : "text-steel-gray"} />
           <span
-            className={`whitespace-nowrap text-steel-gray ${mobile ? "type-t5" : "type-t1"} ${day.highlighted && !mobile ? "text-carbon-gray" : ""}`}
+            className={`whitespace-nowrap text-steel-gray ${mobile ? "type-t5" : "type-t3"} ${day.highlighted && !mobile ? "text-carbon-gray" : ""}`}
           >
             {session.time}
           </span>
@@ -55,10 +51,11 @@ function ScheduleMeta({
 function SessionTitles({ day, mobile = false }: { day: HomeScheduleDay; mobile?: boolean }) {
   if (mobile) {
     return (
-      <span className="flex flex-col gap-sp-4">
+      <span className="flex flex-col items-start gap-sp-4">
         {day.sessions.map((session) => (
-          <span key={session.title} className="type-t2 text-jet-black">
-            {session.title}
+          <span key={session.title} className="flex items-center gap-sp-8">
+            <span aria-hidden="true" className="inline-block size-[5px] shrink-0 rounded-full bg-champion-blue" />
+            <span className="type-t2 whitespace-nowrap text-jet-black">{session.title}</span>
           </span>
         ))}
       </span>
@@ -104,12 +101,12 @@ function SlideButtons() {
 
 export function Schedule() {
   const { label, title, description, buttonLabel, days } = homeScheduleSection;
-  const [openDay, setOpenDay] = useState<string | null>("Tuesday");
 
   return (
-    <Container>
-      <Section id="schedule" className="py-sp-16 lg:pb-sp-48 lg:pt-sp-40">
-        <div className="flex flex-col gap-sp-32 lg:gap-sp-64">
+    <Container className="mt-sp-48 lg:mt-[80px]">
+      <section id="schedule">
+        {/* Figma 135:1972 / 184:6584: full-width white card; desktop px48 pt40 pb48, mobile p16. */}
+        <div className="flex flex-col gap-sp-32 rounded-[var(--radius-m)] bg-ice-white p-sp-16 lg:gap-sp-64 lg:rounded-[var(--radius-l)] lg:px-sp-48 lg:pb-sp-48 lg:pt-[40px]">
           <div className="flex flex-col items-center gap-sp-12 text-center">
             <Label>{label}</Label>
             <h2 className="type-h2 text-jet-black">{title}</h2>
@@ -121,8 +118,10 @@ export function Schedule() {
             {days.map((day) => (
               <article
                 key={day.day}
-                className={`group relative flex items-center gap-sp-40 rounded-[var(--radius-m)] p-sp-24 transition-colors ${
-                  day.highlighted ? "bg-champion-blue" : "bg-transparent hover:bg-champion-blue"
+                className={`group relative flex items-center gap-sp-40 rounded-[var(--radius-m)] transition-colors ${
+                  day.highlighted
+                    ? "bg-champion-blue p-sp-24"
+                    : "bg-transparent py-sp-24 first:pt-0 last:pb-0 hover:bg-champion-blue hover:shadow-[-24px_0_0_var(--color-champion-blue),24px_0_0_var(--color-champion-blue)]"
                 }`}
               >
                 <div className="flex min-w-0 flex-1 items-center gap-sp-40">
@@ -167,74 +166,58 @@ export function Schedule() {
             ))}
           </div>
 
-          {/* Mobile: tap a day to expand its image. */}
+          {/* Mobile (Figma 184:6922): every day shows title group, meta and button;
+              only the highlighted day carries the 130px image. */}
           <div className="flex flex-col gap-sp-24 lg:hidden">
-            {days.map((day, index) => {
-              const isOpen = openDay === day.day;
-              const panelId = `schedule-panel-${index}`;
-
-              return (
-                <article
-                  key={day.day}
-                  className={`flex flex-col gap-sp-16 ${
-                    day.highlighted
-                      ? "rounded-[var(--radius-m)] bg-champion-blue p-sp-16"
-                      : ""
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenDay(isOpen ? null : day.day)}
-                    className="flex w-full items-start justify-between gap-sp-8 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black"
+            {days.map((day) => (
+              <article
+                key={day.day}
+                className={`flex flex-col gap-sp-16 ${
+                  day.highlighted ? "rounded-[var(--radius-m)] bg-champion-blue p-sp-16" : ""
+                }`}
+              >
+                <div className="flex items-start justify-between gap-sp-8">
+                  <span
+                    className={`type-t4 shrink-0 rounded-[var(--radius-s)] px-sp-12 py-sp-6 text-jet-black ${
+                      day.highlighted ? "bg-ice-white" : "bg-sky-blue"
+                    }`}
                   >
-                    <span
-                      className={`shrink-0 rounded-[var(--radius-s)] px-sp-12 py-sp-6 type-t5 text-jet-black ${
-                        day.highlighted ? "bg-ice-white" : "bg-sky-blue"
-                      }`}
-                    >
-                      {day.day}
-                    </span>
-                    <SessionTitles day={day} mobile />
-                    <Icon
-                      name={isOpen ? "chevron-up" : "chevron-down"}
-                      size={12}
-                      className="mt-sp-6 shrink-0 text-jet-black"
-                    />
-                  </button>
+                    {day.day}
+                  </span>
+                  <SessionTitles day={day} mobile />
+                </div>
 
-                  <div id={panelId} hidden={!isOpen} className="flex flex-col gap-sp-16">
-                    <div className="relative h-[130px] w-full overflow-hidden rounded-[var(--radius-m)]">
-                      <Image
-                        src={day.mobileImageSrc}
-                        alt=""
-                        fill
-                        sizes="(max-width: 1023px) 310px, 0px"
-                        className="object-cover"
-                        aria-hidden
-                      />
-                    </div>
-                    <div className="flex items-end justify-between gap-sp-24">
-                      <ScheduleMeta day={day} mobile />
-                      <Button
-                        variant="secondary"
-                        size="compact"
-                        className={day.highlighted ? "bg-ice-white!" : "bg-champion-blue"}
-                      >
-                        {buttonLabel}
-                      </Button>
-                    </div>
+                {day.highlighted && (
+                  <div className="relative h-[130px] w-full overflow-hidden rounded-[var(--radius-m)]">
+                    <Image
+                      src={day.mobileImageSrc}
+                      alt=""
+                      fill
+                      sizes="(max-width: 1023px) 310px, 0px"
+                      className="object-cover"
+                      aria-hidden
+                    />
                   </div>
-                </article>
-              );
-            })}
+                )}
+
+                <div className="flex items-end justify-between gap-sp-24">
+                  <ScheduleMeta day={day} mobile />
+                  <Button
+                    variant="secondary"
+                    size="compact"
+                    className={day.highlighted ? "bg-ice-white!" : "bg-champion-blue"}
+                  >
+                    {buttonLabel}
+                  </Button>
+                </div>
+              </article>
+            ))}
             <div className="flex justify-center">
               <SlideButtons />
             </div>
           </div>
         </div>
-      </Section>
+      </section>
     </Container>
   );
 }

@@ -71,8 +71,8 @@ function ScrollHint({ compact = false }: { compact?: boolean }) {
 export function Hero() {
   return (
     <main className="flex-1">
-      <Container>
-        <div className="relative isolate -mx-sp-8 h-[700px] overflow-hidden rounded-[8px] bg-champion-blue lg:-mx-sp-16 lg:h-[900px] lg:rounded-[var(--radius-l)]">
+      <Container className="pt-sp-8 lg:pt-sp-16">
+        <div className="relative isolate h-[700px] overflow-hidden rounded-[8px] bg-champion-blue lg:h-[900px] lg:rounded-[var(--radius-l)]">
           <Image
             src="/images/home/hero-mobile.png"
             alt=""
@@ -90,19 +90,19 @@ export function Hero() {
             className="hidden object-cover object-bottom lg:block"
           />
 
-          <div className="pointer-events-none absolute left-1/2 top-[114px] z-0 h-[285px] w-[290px] -translate-x-1/2 lg:top-[134px] lg:h-[850px] lg:w-[861.596px]">
-            <Image
-              src="/images/home/hero-ball.webp"
-              alt=""
-              fill
-              loading="eager"
-              sizes="(max-width: 1023px) 290px, 862px"
-              className="object-contain"
-            />
-          </div>
+          <Section className="relative z-10 flex h-full flex-col gap-sp-24 pb-sp-24 pt-[60px] lg:gap-sp-48 lg:pb-sp-48 lg:pt-[128px]">
+            <div className="relative flex flex-1 flex-col justify-between gap-sp-24">
+              <div className="pointer-events-none absolute left-1/2 top-[114px] z-[1] h-[285px] w-[290px] -translate-x-1/2 lg:top-[134px] lg:h-[850px] lg:w-[861.596px]">
+                <Image
+                  src="/images/home/hero-ball.webp"
+                  alt=""
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 1023px) 290px, 862px"
+                  className="object-contain"
+                />
+              </div>
 
-          <Section className="relative z-10 flex h-full flex-col gap-sp-24 pb-sp-16 pt-[58px] lg:gap-sp-48 lg:pb-sp-48 lg:pt-[144px]">
-            <div className="flex flex-1 flex-col justify-between gap-sp-24">
               <div className="flex items-start justify-between gap-sp-48">
                 <h1 className="type-h1 text-ice-white lg:w-[752px]">
                   Hoop Building Athletes Beyond Basketball
@@ -136,7 +136,7 @@ export function Hero() {
                 </div>
               </div>
 
-              <div className="flex w-full flex-col gap-sp-24 lg:flex-row lg:items-end lg:justify-between">
+              <div className="relative z-[2] flex w-full flex-col gap-sp-24 lg:flex-row lg:items-center lg:justify-between">
                 <div className="hidden pb-sp-64 lg:block">
                   <ScrollHint />
                 </div>
