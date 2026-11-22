@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
@@ -114,21 +115,7 @@ export function Footer() {
                 </div>
 
                 <div className="mt-sp-16 flex flex-col gap-sp-16 lg:mt-0">
-                  <div className="flex items-center justify-between rounded-[8px] bg-sky-blue py-sp-6 pl-sp-16 pr-sp-6 lg:py-sp-8 lg:pl-sp-24 lg:pr-sp-8">
-                    <input
-                      type="email"
-                      aria-label="Email address"
-                      placeholder="Your Email Addres"
-                      className="type-t3 min-w-0 flex-1 bg-transparent text-jet-black outline-none placeholder:text-steel-gray lg:text-[16px]"
-                      suppressHydrationWarning
-                    />
-                    <button
-                      type="button"
-                      className="type-t4 shrink-0 rounded-[4px] bg-champion-blue px-sp-12 py-sp-6 text-jet-black transition-colors hover:bg-electric-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black lg:rounded-[8px] lg:px-sp-16 lg:py-sp-8 lg:text-[14px]"
-                    >
-                      Subscribe
-                    </button>
-                  </div>
+                  <NewsletterForm />
                   <p className="type-t5 text-steel-gray lg:text-[16px]">
                     Subscribe to receive training tips, event announcements, and HoopClub academy updates.
                   </p>
