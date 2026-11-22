@@ -125,10 +125,11 @@ export function Membership() {
 
   return (
     <Container>
-      <Section
-        id="membership"
-        className="rounded-[var(--radius-m)] bg-ice-white py-sp-16 lg:rounded-[var(--radius-l)] lg:py-sp-48"
-      >
+      <div data-section="membership">
+        <Section
+          id="membership"
+          className="rounded-[var(--radius-m)] bg-ice-white py-sp-16 lg:rounded-[var(--radius-l)] lg:py-sp-48"
+        >
         <div className="flex flex-col gap-sp-32 lg:gap-sp-48">
           <div className="flex flex-col items-center gap-sp-12 text-center">
             <Label>{label}</Label>
@@ -149,7 +150,8 @@ export function Membership() {
             ))}
           </div>
         </div>
-      </Section>
+        </Section>
+      </div>
     </Container>
   );
 }

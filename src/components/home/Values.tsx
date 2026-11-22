@@ -13,7 +13,8 @@ import {
 export function Values() {
   return (
     <Container className="mt-sp-48 lg:mt-[80px]">
-      <Section id="values" className="bg-sky-blue lg:bg-transparent">
+      <div data-section="values">
+        <Section id="values" className="bg-sky-blue lg:bg-transparent">
         <div className="flex flex-col gap-sp-32 lg:gap-sp-48">
           <div className="flex flex-col gap-sp-12 lg:flex-row lg:items-start lg:justify-between lg:gap-sp-24">
             <div className="flex lg:pt-sp-8">
@@ -167,7 +168,8 @@ export function Values() {
             </article>
           </div>
         </div>
-      </Section>
+        </Section>
+      </div>
     </Container>
   );
 }

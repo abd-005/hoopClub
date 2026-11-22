@@ -63,7 +63,8 @@ export function Blog() {
 
   return (
     <Container>
-      <Section id="blog" className="bg-ice-white py-sp-32 lg:py-sp-48">
+      <div data-section="blog">
+        <Section id="blog" className="bg-ice-white py-sp-32 lg:py-sp-48">
         <div className="flex flex-col gap-sp-32 lg:gap-sp-64">
           <div className="flex flex-col items-center gap-sp-12 text-center">
             <Label>{label}</Label>
@@ -82,7 +83,8 @@ export function Blog() {
             ))}
           </BlogCarousel>
         </div>
-      </Section>
+        </Section>
+      </div>
     </Container>
   );
 }

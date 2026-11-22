@@ -75,7 +75,8 @@ export function FAQ() {
 
   return (
     <Container>
-      <Section id="faq" className="bg-sky-blue py-sp-32 lg:bg-ice-white lg:py-sp-48">
+      <div data-section="faq">
+        <Section id="faq" className="bg-sky-blue py-sp-32 lg:bg-ice-white lg:py-sp-48">
         <div className="flex flex-col gap-sp-32 lg:gap-sp-48">
           <div className="flex flex-col gap-sp-12">
             <Label>{label}</Label>
@@ -145,7 +146,8 @@ export function FAQ() {
             </div>
           </div>
         </div>
-      </Section>
+        </Section>
+      </div>
     </Container>
   );
 }

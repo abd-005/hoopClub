@@ -18,10 +18,11 @@ export function CTA({
 
   return (
     <Container>
-      <Section
-        id="cta"
-        className="relative isolate overflow-hidden rounded-[var(--radius-m)] bg-sky-blue py-sp-16 lg:rounded-[var(--radius-l)] lg:py-sp-48"
-      >
+      <div data-section="cta">
+        <Section
+          id="cta"
+          className="relative isolate overflow-hidden rounded-[var(--radius-m)] bg-sky-blue py-sp-16 lg:rounded-[var(--radius-l)] lg:py-sp-48"
+        >
         <div className="absolute inset-0 z-0">
           <Image
             src={mobileBackgroundSrc}
@@ -49,7 +50,8 @@ export function CTA({
 
           <CtaForm fields={fields} description={description} buttonLabel={buttonLabel} />
         </div>
-      </Section>
+        </Section>
+      </div>
     </Container>
   );
 }

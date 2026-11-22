@@ -62,7 +62,7 @@ function SocialList() {
 
 export function Footer() {
   return (
-    <footer>
+    <footer data-section="footer">
       <Container>
         <Section className="-mx-sp-8 flex flex-col gap-sp-32 overflow-hidden rounded-[8px] bg-ice-white pb-sp-24 pt-sp-24 lg:-mx-sp-16 lg:gap-sp-48 lg:rounded-[var(--radius-l)] lg:pb-sp-40 lg:pt-sp-48">
           <div className="grid gap-sp-32 lg:grid-cols-[minmax(0,850px)_320px] lg:gap-sp-48">

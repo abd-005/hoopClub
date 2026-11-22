@@ -48,7 +48,8 @@ export function Facilities() {
 
   return (
     <Container className="mt-sp-48 lg:mt-[80px]">
-      <Section id="facilities">
+      <div data-section="facilities">
+        <Section id="facilities">
         <div className="flex flex-col gap-sp-32 lg:gap-sp-48">
           <div className="flex flex-col gap-sp-12">
             <Label>{label}</Label>
@@ -83,7 +84,8 @@ export function Facilities() {
             }
           />
         </div>
-      </Section>
+        </Section>
+      </div>
     </Container>
   );
 }

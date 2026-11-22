@@ -43,7 +43,7 @@ export function Program() {
 
   return (
     <Container className="mt-sp-48 lg:mt-[80px]">
-      <section id="program">
+      <section id="program" data-section="program">
         <div className="flex flex-col gap-sp-32 overflow-hidden rounded-[var(--radius-m)] bg-ice-white p-sp-16 lg:gap-sp-64 lg:rounded-[var(--radius-l)] lg:px-sp-48 lg:pb-sp-48 lg:pt-[40px]">
           <div className="flex flex-col items-center gap-sp-12 text-center">
             <Label>{label}</Label>

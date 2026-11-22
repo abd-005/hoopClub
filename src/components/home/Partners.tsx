@@ -9,7 +9,8 @@ export function Partners() {
 
   return (
     <Container className="mt-sp-48 lg:mt-[80px]">
-      <Section id="partners" className="lg:pb-sp-12">
+      <div data-section="partners">
+        <Section id="partners" className="lg:pb-sp-12">
         <div className="flex flex-col items-center gap-sp-32 lg:gap-sp-48">
           <Label>TRUSTED PARTNERS</Label>
           <div className="relative h-[20px] w-full overflow-hidden lg:h-[32px]">
@@ -29,7 +30,8 @@ export function Partners() {
             />
           </div>
         </div>
-      </Section>
+        </Section>
+      </div>
     </Container>
   );
 }

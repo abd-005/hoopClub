@@ -143,10 +143,11 @@ export function Events() {
 
   return (
     <Container>
-      <Section
-        id="events"
-        className="bg-sky-blue py-sp-32 lg:bg-ice-white lg:py-sp-48"
-      >
+      <div data-section="events">
+        <Section
+          id="events"
+          className="bg-sky-blue py-sp-32 lg:bg-ice-white lg:py-sp-48"
+        >
         <div className="flex flex-col gap-sp-32 lg:flex-row lg:items-center lg:gap-sp-48">
           <div className="flex flex-col gap-sp-32 lg:w-[420px] lg:shrink-0 lg:justify-between xl:w-[600px]">
             <div className="flex flex-col gap-sp-12">
@@ -202,7 +203,8 @@ export function Events() {
             ))}
           </div>
         </div>
-      </Section>
+        </Section>
+      </div>
     </Container>
   );
 }

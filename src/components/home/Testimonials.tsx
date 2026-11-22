@@ -51,7 +51,8 @@ export function Testimonials() {
 
   return (
     <Container>
-      <Section id="testimonials" className="bg-sky-blue py-sp-32 lg:py-sp-48">
+      <div data-section="testimonials">
+        <Section id="testimonials" className="bg-sky-blue py-sp-32 lg:py-sp-48">
         <div className="flex flex-col gap-sp-32 lg:gap-sp-48">
           <div className="flex flex-col gap-sp-12">
             <Label>{label}</Label>
@@ -203,7 +204,8 @@ export function Testimonials() {
             </div>
           </div>
         </div>
-      </Section>
+        </Section>
+      </div>
     </Container>
   );
 }

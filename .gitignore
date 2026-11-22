@@ -24,6 +24,8 @@
 .DS_Store
 *.pem
 opencode.json
+/reference/
+/qa-output/
 
 # debug
 npm-debug.log*
