@@ -55,9 +55,9 @@ export function ProgramCard({ program, className = "" }: ProgramCardProps) {
   } = program;
 
   const hoverCoaches: ProgramCoach[] = [
-    { src: "/images/home/program/coach-4.png", alt: "Coach" },
-    { src: "/images/home/program/coach-5.png", alt: "Coach" },
-    { src: "/images/home/program/coach-1.png", alt: "Coach" },
+    { src: "/images/home/program/coach-4.webp", alt: "Coach" },
+    { src: "/images/home/program/coach-5.webp", alt: "Coach" },
+    { src: "/images/home/program/coach-1.webp", alt: "Coach" },
   ];
 
   return (

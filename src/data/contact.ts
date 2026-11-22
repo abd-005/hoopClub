@@ -12,7 +12,7 @@ export const contactHero = {
   label: "GET IN TOUCH",
   description:
     "Contact our team to learn about programs, schedules, and how to join the HoopClub training community.",
-  imageSrc: "/images/contact/hero/hero-desktop.png",
+  imageSrc: "/images/contact/hero/hero-desktop.jpg",
   mobileImageSrc: "/images/contact/hero/hero-mobile.png",
 };
 
@@ -31,7 +31,7 @@ export const contactFormCopy = {
   note: "Our team will review your submission and contact you soon with details you need.",
   submitLabel: "Send Program Inquiry",
   image: {
-    src: "/images/contact/form/form-desktop.png",
+    src: "/images/contact/form/form-desktop.webp",
     mobileSrc: "/images/contact/form/form-mobile.png",
     established: "Established 2025",
     brand: "Basketball Academy",
@@ -44,7 +44,7 @@ export const contactInfo = {
   title: "Reach Out To HoopClub",
   description:
     "Reach out to HoopClub for program inquiries, registration assistance, or partnership opportunities.",
-  mapSrc: "/images/contact/contact-info/map-desktop.png",
+  mapSrc: "/images/contact/contact-info/map-desktop.webp",
   mapMobileSrc: "/images/contact/contact-info/map-mobile.png",
   mapAlt: "Map showing the HoopClub academy location",
   email: {

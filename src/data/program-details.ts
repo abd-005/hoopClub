@@ -62,7 +62,7 @@ export const programDetails: ProgramDetail[] = [
     tagline:
       "Specialized training sessions designed to improve shooting, ball handling, and offensive skills for athletes.",
     ageGroup: "Ages 10–18",
-    heroImageSrc: "/images/program-details/top-section/hero.png",
+    heroImageSrc: "/images/program-details/top-section/hero.webp",
     heroImageMobileSrc: "/images/program-details/top-section/hero-mobile.png",
     aboutParagraphs: [
       "The Shooting & Skills Lab program focuses on developing essential offensive basketball skills through structured drills and guided coaching. Athletes work on shooting mechanics, ball control, footwork, and scoring techniques in a focused training environment.",
@@ -128,8 +128,8 @@ export const programDetails: ProgramDetail[] = [
     tagline:
       "Game-focused training sessions including scrimmages, tactical strategies, and team coordination drills in realistic scenarios.",
     ageGroup: "Ages 13–18",
-    heroImageSrc: "/images/programs/cards/card-game-strategy.png",
-    heroImageMobileSrc: "/images/programs/cards/card-game-strategy.png",
+    heroImageSrc: "/images/programs/cards/card-game-strategy.webp",
+    heroImageMobileSrc: "/images/programs/cards/card-game-strategy.webp",
     aboutParagraphs: [
       "Game Strategy & Scrimmage connects skill work to live game situations through tactical instruction, team coordination drills, and controlled scrimmages.",
       "Athletes learn to read defenses, make quicker decisions, and apply their training under game-like pressure with feedback from the coaching staff.",
@@ -242,7 +242,7 @@ export const programScheduleSection = {
 export const howItWorksSection = {
   label: "APPROACHES",
   title: "How We Build Athletes",
-  imageSrc: "/images/program-details/how-it-works/main.png",
+  imageSrc: "/images/program-details/how-it-works/main.webp",
   mobileImageSrc: "/images/program-details/how-it-works/main-mobile.png",
   steps: [
     {
@@ -310,7 +310,7 @@ export const programGallerySection = {
     "Explore moments from training sessions, drills, and athlete development across our programs.",
   images: [
     {
-      src: "/images/program-details/gallery/gallery-1.png",
+      src: "/images/program-details/gallery/gallery-1.webp",
       mobileSrc: "/images/program-details/gallery/gallery-mobile-1.png",
       alt: "Athletes training together on the basketball court",
     },
@@ -333,7 +333,7 @@ export const programGallerySection = {
       alt: "Team listening to coach feedback courtside",
     },
     {
-      src: "/images/program-details/gallery/gallery-6.png",
+      src: "/images/program-details/gallery/gallery-6.webp",
       alt: "Players competing in a practice scrimmage",
     },
   ] satisfies GalleryImage[],

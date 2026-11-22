@@ -68,7 +68,7 @@ export function Footer() {
             <div className="flex gap-sp-12 lg:gap-sp-40">
               <div className="relative w-[80px] shrink-0 self-stretch overflow-hidden rounded-[4px] lg:h-[350px] lg:w-[300px] lg:rounded-[var(--radius-l)]">
                 <Image
-                  src="/images/footer/footer-image.png"
+                  src="/images/footer/footer-image.webp"
                   alt="HoopClub athletes"
                   fill
                   sizes="(max-width: 1023px) 80px, 300px"

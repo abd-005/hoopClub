@@ -9,10 +9,10 @@ export const pageCta = {
   buttonLabel: "Contact Our Team",
   buttonHref: "/contact",
   email: "hello@hoopclubacademy.com",
-  backgroundSrc: "/images/about/cta/court.png",
+  backgroundSrc: "/images/about/cta/court.webp",
 };
 
 export const programsPageCta = {
   ...pageCta,
-  backgroundSrc: "/images/programs/cta/court.png",
+  backgroundSrc: "/images/programs/cta/court.webp",
 };

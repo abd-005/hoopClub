@@ -57,8 +57,8 @@ export const aboutStory = {
     "Starting as a local training initiative, HoopClub has grown into a recognized academy offering structured programs for junior and senior athletes. With experienced coaches, modern facilities, and competitive training opportunities, we continue to help players reach their full potential.",
   buttonLabel: "Explore Our Programs",
   buttonHref: "/programs",
-  sideImageSrc: "/images/about/story/side.png",
-  mainImageSrc: "/images/about/story/main.png",
+  sideImageSrc: "/images/about/story/side.webp",
+  mainImageSrc: "/images/about/story/main.webp",
 };
 
 export type AboutCoach = {
@@ -102,7 +102,7 @@ export const aboutAchievements = {
     description:
       "HoopClub junior team secured first place after an undefeated run in the regional youth tournament.",
   },
-  mainImageSrc: "/images/about/achievements/main.png",
+  mainImageSrc: "/images/about/achievements/main.webp",
   sideImageSrc: "/images/about/achievements/side.png",
 };
 

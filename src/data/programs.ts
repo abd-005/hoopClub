@@ -19,7 +19,7 @@ export type ProgramCardData = {
 };
 
 const coachSet = (indexes: number[]): ProgramCoach[] =>
-  indexes.map((index) => ({ src: `/images/home/program/coach-${index}.png`, alt: "Coach" }));
+  indexes.map((index) => ({ src: `/images/home/program/coach-${index}.webp`, alt: "Coach" }));
 
 /* Figma Programs page 109:3981. Card order follows the design's top row
    (Rookie, Shooting & Skills, Junior) then bottom row (Girls, Game Strategy, Boys). */
@@ -78,8 +78,8 @@ export const programCards: ProgramCardData[] = [
     title: "Game Strategy & Scrimmage",
     description:
       "Game-focused training sessions including scrimmages, tactical strategies, and team coordination drills in realistic scenarios.",
-    imageSrc: "/images/programs/cards/card-game-strategy.png",
-    mobileImageSrc: "/images/programs/cards/card-game-strategy.png",
+    imageSrc: "/images/programs/cards/card-game-strategy.webp",
+    mobileImageSrc: "/images/programs/cards/card-game-strategy.webp",
     coaches: coachSet([3, 4, 5]),
     tags: ["Team Coordination", "Tactical Decision Making"],
     href: "/program-details/game-strategy",

@@ -64,14 +64,14 @@ export const valuesTeamCard = {
   description: "collaboration & communication among teammates.",
   title: "Team Chemistry",
   avatars: [
-    "/images/home/values/avatar-1.png",
-    "/images/home/values/avatar-2.png",
-    "/images/home/values/avatar-3.png",
+    "/images/home/values/avatar-1.webp",
+    "/images/home/values/avatar-2.webp",
+    "/images/home/values/avatar-3.webp",
   ],
   avatarsMobile: [
-    "/images/home/values/avatar-1-mobile.png",
-    "/images/home/values/avatar-2-mobile.png",
-    "/images/home/values/avatar-3-mobile.png",
+    "/images/home/values/avatar-1-mobile.webp",
+    "/images/home/values/avatar-2-mobile.webp",
+    "/images/home/values/avatar-3-mobile.webp",
   ],
 };
 
@@ -99,11 +99,11 @@ export const homeProgramSection = {
       "Advanced training focused on tactical play, conditioning, and competitive preparation for leagues and tournaments.",
     images: {
       desktopLeftTop: "/images/home/program/program-1.png",
-      desktopLeftBottom: "/images/home/program/program-2.png",
-      desktopMiddle: "/images/home/program/program-middle.png",
-      desktopRightTop: "/images/home/program/program-3.png",
-      desktopRightBottom: "/images/home/program/program-4.png",
-      mobile: "/images/home/program/program-mobile.png",
+      desktopLeftBottom: "/images/home/program/program-2.webp",
+      desktopMiddle: "/images/home/program/program-middle.webp",
+      desktopRightTop: "/images/home/program/program-3.webp",
+      desktopRightBottom: "/images/home/program/program-4.jpg",
+      mobile: "/images/home/program/program-mobile.webp",
     },
   },
   rating: { value: "4.9", label: "Player Satisfaction Rate Score" },
@@ -120,8 +120,8 @@ export const homeFacilitiesSection = {
     title: "Outdoor Basketball Courts",
     description:
       "Professional full-size courts with high-quality flooring for training and competitive games.",
-    imageSrc: "/images/home/facilities/facility-detail.png",
-    mobileImageSrc: "/images/home/facilities/outdoor-mobile.png",
+    imageSrc: "/images/home/facilities/facility-detail.webp",
+    mobileImageSrc: "/images/home/facilities/outdoor-mobile.webp",
     iconSrc: "/icons/basketball-court.svg",
     points: [
       "All-Season Court Access",
@@ -134,7 +134,7 @@ export const homeFacilitiesSection = {
       name: "Indoor",
       title: "Indoor Training Courts",
       description: "Climate-controlled courts for focused year-round skill development.",
-      imageSrc: "/images/home/facilities/indoor.png",
+      imageSrc: "/images/home/facilities/indoor.webp",
     },
     {
       name: "Outdoor",
@@ -502,7 +502,7 @@ export const homeBlogSection: HomeBlogSection = {
       title: "5 Essential Basketball Drills for Young Players",
       author: "Daniel Brooks",
       date: "May 10, 2030",
-      imageSrc: "/images/home/blog/article-1.png",
+      imageSrc: "/images/home/blog/article-1.webp",
       mobileImageSrc: "/images/home/blog/article-1-mobile.png",
       authorImageSrc: "/images/home/blog/author-daniel.png",
     },

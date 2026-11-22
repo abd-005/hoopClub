@@ -82,7 +82,7 @@ export function Hero() {
             className="object-cover object-bottom lg:hidden"
           />
           <Image
-            src="/images/home/hero.png"
+            src="/images/home/hero.webp"
             alt=""
             fill
             priority
@@ -92,7 +92,7 @@ export function Hero() {
 
           <div className="pointer-events-none absolute left-1/2 top-[114px] z-0 h-[285px] w-[290px] -translate-x-1/2 lg:top-[134px] lg:h-[850px] lg:w-[861.596px]">
             <Image
-              src="/images/home/hero-ball.png"
+              src="/images/home/hero-ball.webp"
               alt=""
               fill
               loading="eager"
