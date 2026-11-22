@@ -11,18 +11,28 @@ function SlideButtons() {
       <button
         type="button"
         aria-label="Previous"
-        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-sky-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 lg:size-[40px]"
+        disabled
+        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-sky-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 lg:size-[40px]"
       >
-        <Icon name="chevron-left" size={12} className="lg:hidden" />
-        <Icon name="chevron-left" size={16} className="hidden lg:block" />
+        <span className="inline-flex lg:hidden">
+          <Icon name="chevron-left" size={12} />
+        </span>
+        <span className="hidden lg:inline-flex">
+          <Icon name="chevron-left" size={16} />
+        </span>
       </button>
       <button
         type="button"
         aria-label="Next"
-        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 lg:size-[40px]"
+        disabled
+        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 lg:size-[40px]"
       >
-        <Icon name="chevron-right" size={12} className="lg:hidden" />
-        <Icon name="chevron-right" size={16} className="hidden lg:block" />
+        <span className="inline-flex lg:hidden">
+          <Icon name="chevron-right" size={12} />
+        </span>
+        <span className="hidden lg:inline-flex">
+          <Icon name="chevron-right" size={16} />
+        </span>
       </button>
     </div>
   );

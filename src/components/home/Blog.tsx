@@ -1,16 +1,14 @@
 import Image from "next/image";
+import { BlogCarousel } from "@/components/home/BlogCarousel";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Icon } from "@/components/ui/Icon";
 import { Label } from "@/components/ui/Label";
 import { Section } from "@/components/ui/Section";
 import { homeBlogSection, type HomeBlogArticle } from "@/data/home";
 
-function ArticleCard({ article, index }: { article: HomeBlogArticle; index: number }) {
+function ArticleCard({ article }: { article: HomeBlogArticle }) {
   return (
-    <article
-      className={`min-w-0 flex-col gap-sp-16 ${index === 0 ? "flex" : "hidden lg:flex"}`}
-    >
+    <article className="flex w-full shrink-0 snap-start flex-col gap-sp-16 lg:w-auto lg:min-w-0 lg:shrink">
       <div className="relative h-[220px] w-full overflow-hidden rounded-[var(--radius-m)] p-sp-12 lg:h-[260px] lg:rounded-[var(--radius-l)] lg:p-sp-16">
         {article.mobileImageSrc && (
           <Image
@@ -27,8 +25,8 @@ function ArticleCard({ article, index }: { article: HomeBlogArticle; index: numb
           alt=""
           aria-hidden
           fill
-          sizes="(min-width: 1024px) 421px, 0px"
-          className="object-cover object-bottom"
+          sizes={article.mobileImageSrc ? "(min-width: 1024px) 421px, 0px" : "(max-width: 1023px) 342px, 421px"}
+          className={`object-cover object-bottom ${article.mobileImageSrc ? "hidden lg:block" : ""}`}
         />
         <span className="relative inline-flex items-center justify-center rounded-[var(--radius-xl)] bg-black/25 px-sp-12 py-sp-4 text-[12px] font-medium text-ice-white lg:px-sp-16 lg:py-sp-6 lg:text-[14px]">
           {article.category}
@@ -75,25 +73,14 @@ export function Blog() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-sp-24 lg:grid-cols-3">
-            {articles.map((article, index) => (
-              <ArticleCard key={article.title} article={article} index={index} />
+          <BlogCarousel
+            slideCount={articles.length}
+            cta={<Button variant="secondary">{buttonLabel}</Button>}
+          >
+            {articles.map((article) => (
+              <ArticleCard key={article.title} article={article} />
             ))}
-          </div>
-
-          <div className="flex items-center justify-between gap-sp-16">
-            <div aria-hidden="true" className="flex items-center gap-sp-8 lg:gap-sp-12">
-              <span className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-sky-blue lg:size-[40px]">
-                <Icon name="chevron-left" size={12} className="lg:hidden" />
-                <Icon name="chevron-left" size={16} className="hidden lg:inline-block" />
-              </span>
-              <span className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue lg:size-[40px]">
-                <Icon name="chevron-right" size={12} className="lg:hidden" />
-                <Icon name="chevron-right" size={16} className="hidden lg:inline-block" />
-              </span>
-            </div>
-            <Button variant="secondary">{buttonLabel}</Button>
-          </div>
+          </BlogCarousel>
         </div>
       </Section>
     </Container>
