@@ -78,12 +78,14 @@ export function HeroAnimator({
       }
 
       if (card) {
+        const cardSurface = card.firstElementChild ?? card;
         tl.from(
-          card,
+          cardSurface,
           {
             y: 24,
             opacity: 0,
             duration: 1.05,
+            force3D: false,
             clearProps: "transform,opacity",
           },
           0.32,

@@ -120,25 +120,24 @@ export function Header() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <motion.header
-        initial={false}
-        animate={{
-          y: hidden ? "-110%" : "0%",
-          opacity: hidden ? 0 : 1,
-        }}
-        transition={{
-          duration: 0.42,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className={`fixed inset-x-0 top-0 z-50 transition-[padding,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      <header
+        className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-[padding,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
             ? `pt-sp-8 lg:pt-sp-12 ${darkInk ? "text-jet-black" : "text-ice-white"}`
             : "pt-sp-24 text-ice-white lg:pt-sp-48"
         }`}
       >
         <Container>
-          <div
-            className={`transition-[background-color,box-shadow,border-radius,padding,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          <motion.div
+            initial={false}
+            animate={{
+              y: hidden ? "-140%" : "0%",
+            }}
+            transition={{
+              duration: 0.42,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={`pointer-events-auto transition-[background-color,box-shadow,border-radius,padding] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               scrolled
                 ? darkInk
                   ? "rounded-[var(--radius-l)] bg-ice-white/[0.08] py-sp-12 shadow-[0_8px_32px_rgba(34,34,34,0.06)] ring-1 ring-inset ring-jet-black/10 backdrop-blur-xl lg:py-sp-16"
@@ -341,11 +340,11 @@ export function Header() {
                 )}
               </AnimatePresence>
             </Section>
-          </div>
+          </motion.div>
         </Container>
 
         <HeaderSearchDialog dialogRef={searchDialogRef} />
-      </motion.header>
+      </header>
     </MotionConfig>
   );
 }
