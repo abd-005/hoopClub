@@ -1,6 +1,7 @@
-import Image from "next/image";
+import { PartnersMarquee } from "@/components/home/PartnersMarquee";
 import { Container } from "@/components/ui/Container";
 import { Label } from "@/components/ui/Label";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { partnerLogos } from "@/data/home";
 
@@ -11,25 +12,16 @@ export function Partners() {
     <Container className="mt-sp-48 lg:mt-[80px]">
       <div data-section="partners">
         <Section id="partners" className="lg:pb-sp-12">
-        <div className="flex flex-col items-center gap-sp-32 lg:gap-sp-48">
-          <Label>TRUSTED PARTNERS</Label>
-          <div className="relative h-[20px] w-full overflow-hidden lg:h-[32px]">
-            <Image
-              src={logos.mobileSrc ?? logos.src}
+          <div className="flex flex-col items-center gap-sp-32 lg:gap-sp-48">
+            <Reveal y={16} className="flex">
+              <Label>TRUSTED PARTNERS</Label>
+            </Reveal>
+            <PartnersMarquee
+              desktopSrc={logos.src}
+              mobileSrc={logos.mobileSrc ?? logos.src}
               alt={logos.name}
-              fill
-              sizes="100vw"
-              className="object-cover object-center lg:hidden"
-            />
-            <Image
-              src={logos.src}
-              alt={logos.name}
-              fill
-              sizes="1312px"
-              className="hidden object-contain object-center lg:block"
             />
           </div>
-        </div>
         </Section>
       </div>
     </Container>
