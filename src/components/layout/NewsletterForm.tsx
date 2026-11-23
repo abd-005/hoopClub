@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { SlidingText } from "@/components/ui/SlidingText";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputClasses =
   "type-t3 min-w-0 flex-1 bg-transparent text-jet-black outline-none placeholder:text-steel-gray lg:text-[16px]";
 const buttonClasses =
-  "type-t4 shrink-0 rounded-[4px] bg-champion-blue px-sp-12 py-sp-6 text-jet-black transition-colors hover:bg-electric-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black disabled:opacity-60 lg:rounded-[8px] lg:px-sp-16 lg:py-sp-8 lg:text-[14px]";
+  "group type-t4 shrink-0 cursor-pointer rounded-[4px] bg-champion-blue px-sp-12 py-sp-6 text-jet-black transition-[background-color,transform] duration-200 hover:bg-electric-orange active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black disabled:opacity-60 lg:rounded-[8px] lg:px-sp-16 lg:py-sp-8 lg:text-[14px]";
 const errorClass = "mt-sp-4 text-[12px] text-electric-orange lg:text-[14px]";
 
 export function NewsletterForm() {
@@ -84,7 +85,9 @@ export function NewsletterForm() {
           suppressHydrationWarning
         />
         <button type="submit" disabled={submitting} className={buttonClasses}>
-          Subscribe
+          <SlidingText direction="down" className="whitespace-nowrap">
+            {submitting ? "Sending…" : "Subscribe"}
+          </SlidingText>
         </button>
       </form>
       {error && (
