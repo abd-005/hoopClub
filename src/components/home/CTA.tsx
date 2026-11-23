@@ -16,40 +16,49 @@ export function CTA({
 }: CTAProps) {
   const { label, title, description, buttonLabel, fields } = homeCtaSection;
 
+  const header = (
+    <div className="flex flex-col gap-sp-12">
+      <div data-cta-label="" className="flex">
+        <Label>{label}</Label>
+      </div>
+      <h2 data-cta-title="" className="type-h2 text-jet-black">
+        {title}
+      </h2>
+    </div>
+  );
+
   return (
-    <Container>
+    <Container className="mt-sp-48 lg:mt-[80px]">
       <div data-section="cta">
         <Section
           id="cta"
-          className="relative isolate overflow-hidden rounded-[var(--radius-m)] bg-sky-blue py-sp-16 lg:rounded-[var(--radius-l)] lg:py-sp-48"
+          className="relative isolate flex overflow-hidden rounded-[var(--radius-m)] bg-sky-blue py-sp-16 lg:min-h-[800px] lg:items-center lg:justify-center lg:rounded-[var(--radius-l)] lg:py-sp-48"
         >
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={mobileBackgroundSrc}
-            alt=""
-            fill
-            sizes="(max-width: 1023px) 374px, 0px"
-            className="object-cover object-bottom lg:hidden"
-            aria-hidden
-          />
-          <Image
-            src={backgroundSrc}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 1408px, 0px"
-            className="hidden object-cover object-bottom lg:block"
-            aria-hidden
-          />
-        </div>
-
-        <div className="relative z-10 flex w-full max-w-[1000px] flex-col gap-sp-32 rounded-[var(--radius-m)] bg-ice-white p-sp-12 lg:gap-sp-48 lg:rounded-[var(--radius-l)] lg:p-sp-40">
-          <div className="flex flex-col gap-sp-12">
-            <Label>{label}</Label>
-            <h2 className="type-h2 text-jet-black">{title}</h2>
+          <div className="absolute inset-0 z-0">
+            <Image
+              src={mobileBackgroundSrc}
+              alt=""
+              fill
+              sizes="(max-width: 1023px) 374px, 0px"
+              className="object-cover object-bottom lg:hidden"
+              aria-hidden
+            />
+            <Image
+              src={backgroundSrc}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 1408px, 0px"
+              className="hidden object-cover object-center lg:block"
+              aria-hidden
+            />
           </div>
 
-          <CtaForm fields={fields} description={description} buttonLabel={buttonLabel} />
-        </div>
+          <CtaForm
+            header={header}
+            fields={fields}
+            description={description}
+            buttonLabel={buttonLabel}
+          />
         </Section>
       </div>
     </Container>
