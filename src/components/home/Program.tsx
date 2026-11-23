@@ -1,176 +1,92 @@
-import Image from "next/image";
-import Link from "next/link";
+import { ProgramShowcase, type ProgramSlide } from "@/components/home/ProgramShowcase";
 import { Container } from "@/components/ui/Container";
-import { Icon } from "@/components/ui/Icon";
 import { Label } from "@/components/ui/Label";
 import { homeProgramSection } from "@/data/home";
-
-function SlideButtons() {
-  return (
-    <div className="flex items-center gap-sp-8 lg:gap-sp-12">
-      <button
-        type="button"
-        aria-label="Previous"
-        disabled
-        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-sky-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 disabled:cursor-not-allowed lg:size-[40px]"
-      >
-        <span className="inline-flex lg:hidden">
-          <Icon name="chevron-left" size={12} />
-        </span>
-        <span className="hidden lg:inline-flex">
-          <Icon name="chevron-left" size={16} />
-        </span>
-      </button>
-      <button
-        type="button"
-        aria-label="Next"
-        disabled
-        className="inline-flex size-[32px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue text-jet-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 disabled:cursor-not-allowed lg:size-[40px]"
-      >
-        <span className="inline-flex lg:hidden">
-          <Icon name="chevron-right" size={12} />
-        </span>
-        <span className="hidden lg:inline-flex">
-          <Icon name="chevron-right" size={16} />
-        </span>
-      </button>
-    </div>
-  );
-}
 
 export function Program() {
   const { label, title, description, featured, rating, cta } = homeProgramSection;
 
+  const slides: ProgramSlide[] = [
+    {
+      id: "boys-competitive",
+      title: featured.title,
+      age: featured.age,
+      description: featured.description,
+      rating: rating.value,
+      ratingLabel: rating.label,
+      href: "/program-details/boys-competitive",
+      image: featured.images.desktopMiddle,
+      mobileImage: featured.images.mobile,
+      initialSlotFit: "fill",
+    },
+    {
+      id: "shooting-skills-lab",
+      title: "Shooting & Skills Lab",
+      age: "Youth Ages 12–16",
+      description:
+        "Specialized training focusing on shooting mechanics, ball control, offensive skills, and scoring techniques.",
+      rating: "4.9",
+      ratingLabel: rating.label,
+      href: "/program-details/shooting-skills-lab",
+      image: featured.images.desktopRightTop,
+      initialSlotFit: "fill",
+    },
+    {
+      id: "game-strategy",
+      title: "Game Strategy & Scrimmage",
+      age: "Competitive Ages 14–18",
+      description:
+        "Game-focused training sessions including scrimmages, tactical strategies, and team coordination drills in realistic scenarios.",
+      rating: "4.8",
+      ratingLabel: rating.label,
+      href: "/program-details/game-strategy",
+      image: featured.images.desktopRightBottom,
+      initialSlotFit: "cover",
+    },
+    {
+      id: "junior-skills",
+      title: "Junior Skills Development",
+      age: "Junior Ages 10–14",
+      description:
+        "Structured training sessions designed to strengthen core skills, court awareness, and basketball fundamentals for young athletes.",
+      rating: "4.9",
+      ratingLabel: rating.label,
+      href: "/program-details/junior-skills",
+      image: featured.images.desktopLeftTop,
+      initialSlotFit: "cover",
+    },
+    {
+      id: "girls-academy",
+      title: "Girls Basketball Academy",
+      age: "Youth Ages 11–17",
+      description:
+        "A dedicated training environment supporting female athletes in developing basketball skills, teamwork, and confidence.",
+      rating: "5.0",
+      ratingLabel: rating.label,
+      href: "/program-details/girls-academy",
+      image: featured.images.desktopLeftBottom,
+      initialSlotFit: "fill",
+    },
+  ];
+
+  const header = (
+    <div className="flex flex-col items-center gap-sp-12 text-center">
+      <div data-program-header-item="" className="flex">
+        <Label>{label}</Label>
+      </div>
+      <h2 data-program-title="" className="type-h2 text-jet-black">
+        {title}
+      </h2>
+      <p data-program-desc="" className="type-t3 max-w-[760px] text-steel-gray">
+        {description}
+      </p>
+    </div>
+  );
+
   return (
     <Container className="mt-sp-48 lg:mt-[80px]">
       <section id="program" data-section="program">
-        <div className="flex flex-col gap-sp-32 overflow-hidden rounded-[var(--radius-m)] bg-ice-white p-sp-16 lg:gap-sp-64 lg:rounded-[var(--radius-l)] lg:px-sp-48 lg:pb-sp-48 lg:pt-[40px]">
-          <div className="flex flex-col items-center gap-sp-12 text-center">
-            <Label>{label}</Label>
-            <h2 className="type-h2 text-jet-black">{title}</h2>
-            <p className="type-t3 max-w-[760px] text-steel-gray">{description}</p>
-          </div>
-
-          {/* Mobile */}
-          <div className="flex flex-col gap-sp-16 lg:hidden">
-            <div className="relative h-[340px] w-full overflow-hidden rounded-[var(--radius-m)]">
-              <Image
-                src={featured.images.mobile}
-                alt={featured.title}
-                fill
-                sizes="(max-width: 1023px) 342px, 0px"
-                className="object-fill"
-              />
-            </div>
-            <div className="flex flex-col gap-sp-8">
-              <h3 className="type-h5 text-jet-black">{featured.title}</h3>
-              <div className="flex items-center gap-sp-12">
-                <Icon name="users" size={16} />
-                <p className="type-t3 text-jet-black">{featured.age}</p>
-              </div>
-              <p className="type-t3 text-carbon-gray">{featured.description}</p>
-            </div>
-            <div className="mt-sp-16 flex items-center justify-between">
-              <Link
-                href={cta.href}
-                className="inline-flex h-[36px] items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue px-sp-16 text-jet-black transition-colors hover:bg-electric-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2"
-              >
-                <span className="type-t2 whitespace-nowrap">{cta.label}</span>
-              </Link>
-              <SlideButtons />
-            </div>
-          </div>
-
-          {/* Desktop */}
-          <div className="hidden gap-sp-24 lg:flex">
-            <div className="flex flex-1 flex-col justify-between gap-sp-24">
-              <div className="flex gap-sp-24">
-                <div className="relative h-[260px] flex-1 overflow-hidden rounded-[var(--radius-l)]">
-                  <Image
-                    src={featured.images.desktopLeftTop}
-                    alt=""
-                    fill
-                    sizes="20vw"
-                    className="object-cover"
-                    aria-hidden
-                  />
-                </div>
-                <div className="relative h-[260px] flex-1 overflow-hidden rounded-[var(--radius-l)]">
-                  <Image
-                    src={featured.images.desktopLeftBottom}
-                    alt=""
-                    fill
-                    sizes="20vw"
-                    className="object-fill"
-                    aria-hidden
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-sp-24">
-                <div className="flex flex-col gap-sp-4">
-                  <div className="flex items-center gap-sp-12">
-                    <Icon name="star" size={24} className="text-electric-orange" />
-                    <p className="type-h5 text-jet-black">{rating.value}</p>
-                  </div>
-                  <p className="type-t3 text-carbon-gray">{rating.label}</p>
-                </div>
-                <div className="flex items-center justify-between gap-sp-16">
-                  <Link
-                    href={cta.href}
-                    className="inline-flex items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue px-sp-24 py-sp-12 text-jet-black transition-colors hover:bg-electric-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2"
-                  >
-                    <span className="type-t2 whitespace-nowrap">{cta.label}</span>
-                  </Link>
-                  <SlideButtons />
-                </div>
-              </div>
-            </div>
-
-            <div className="relative h-[460px] flex-1 overflow-hidden rounded-[var(--radius-l)]">
-              <Image
-                src={featured.images.desktopMiddle}
-                alt={featured.title}
-                fill
-                sizes="33vw"
-                className="object-fill"
-              />
-            </div>
-
-            <div className="flex flex-1 flex-col justify-between gap-sp-24">
-              <div className="flex flex-col gap-sp-12">
-                <h3 className="type-h5 text-jet-black">{featured.title}</h3>
-                <div className="flex items-center gap-sp-12">
-                  <Icon name="users" size={20} />
-                  <p className="type-t3 text-jet-black">{featured.age}</p>
-                </div>
-                <p className="type-t3 text-carbon-gray">{featured.description}</p>
-              </div>
-              <div className="flex gap-sp-24">
-                <div className="relative h-[260px] flex-1 overflow-hidden rounded-[var(--radius-l)]">
-                  <Image
-                    src={featured.images.desktopRightTop}
-                    alt=""
-                    fill
-                    sizes="20vw"
-                    className="object-fill"
-                    aria-hidden
-                  />
-                </div>
-                <div className="relative h-[260px] flex-1 overflow-hidden rounded-[var(--radius-l)]">
-                  <Image
-                    src={featured.images.desktopRightBottom}
-                    alt=""
-                    fill
-                    sizes="20vw"
-                    className="object-cover"
-                    aria-hidden
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ProgramShowcase header={header} slides={slides} cta={cta} />
       </section>
     </Container>
   );
