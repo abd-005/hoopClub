@@ -220,15 +220,9 @@ async function main() {
     }
 
     const overflowPx = Math.max(0, metrics.scrollWidth - metrics.innerWidth);
-    const fullShot = await page.screenshot({ fullPage: true, type: "png" });
-    const fullMeta = await sharp(fullShot, { limitInputPixels: false }).metadata();
-
     const cropTop = Math.max(0, Math.round(metrics.top * dpr));
-    const cropHeight = Math.min(
-      Math.max(1, Math.round(metrics.height * dpr)),
-      fullMeta.height - cropTop,
-    );
-    const cropWidth = Math.min(vpWidth * dpr, fullMeta.width);
+    const cropWidth = vpWidth * dpr;
+    const desiredHeight = Math.max(1, Math.round(metrics.height * dpr));
 
     const outDir = path.join(ROOT, "qa-output", `${section}-${viewport}`);
     fs.mkdirSync(outDir, { recursive: true });
@@ -239,10 +233,69 @@ async function main() {
     const sideBySidePath = path.join(outDir, "side-by-side.png");
     const reportPath = path.join(outDir, "report.json");
 
-    await sharp(fullShot, { limitInputPixels: false })
-      .extract({ left: 0, top: cropTop, width: cropWidth, height: cropHeight })
-      .png()
-      .toFile(actualPath);
+    let cropHeight = desiredHeight;
+
+    if (cropTop + desiredHeight <= 15000) {
+      const fullShot = await page.screenshot({ fullPage: true, type: "png" });
+      const fullMeta = await sharp(fullShot, { limitInputPixels: false }).metadata();
+      cropHeight = Math.min(desiredHeight, fullMeta.height - cropTop);
+      const safeWidth = Math.min(cropWidth, fullMeta.width);
+
+      await sharp(fullShot, { limitInputPixels: false })
+        .extract({ left: 0, top: cropTop, width: safeWidth, height: cropHeight })
+        .png()
+        .toFile(actualPath);
+    } else {
+      // Chromium fullPage screenshots wrap/corrupt past 16,384 device px.
+      // Capture via scrolled viewport slices and stitch cleanly with sharp.
+      await page.addStyleTag({
+        content: `header, nav { opacity: 0 !important; pointer-events: none !important; }`,
+      });
+      const composites = [];
+      let capturedCss = 0;
+      const secTopCss = metrics.top;
+      const secHeightCss = metrics.height;
+
+      while (capturedCss < secHeightCss - 0.5) {
+        const targetScrollY = Math.round(secTopCss + capturedCss);
+        await page.evaluate((y) => window.scrollTo(0, y), targetScrollY);
+        await page.waitForTimeout(80);
+        const actualScrollY = await page.evaluate(() => window.scrollY);
+        const sliceStartInVp = Math.max(0, secTopCss + capturedCss - actualScrollY);
+        const remainingCss = secHeightCss - capturedCss;
+        const availableCss = vpHeight - sliceStartInVp;
+        const takeCss = Math.min(remainingCss, availableCss);
+        if (takeCss <= 0.5) break;
+
+        const vpShot = await page.screenshot({ fullPage: false, type: "png" });
+        const vpMeta = await sharp(vpShot).metadata();
+        const extTop = Math.min(vpMeta.height - 1, Math.round(sliceStartInVp * dpr));
+        const extH = Math.min(vpMeta.height - extTop, Math.max(1, Math.round(takeCss * dpr)));
+        const sliceBuf = await sharp(vpShot)
+          .extract({ left: 0, top: extTop, width: Math.min(cropWidth, vpMeta.width), height: extH })
+          .png()
+          .toBuffer();
+
+        composites.push({
+          input: sliceBuf,
+          left: 0,
+          top: Math.round(capturedCss * dpr),
+        });
+        capturedCss += takeCss;
+      }
+
+      await sharp({
+        create: {
+          width: cropWidth,
+          height: cropHeight,
+          channels: 4,
+          background: { r: 240, g: 245, b: 250, alpha: 1 },
+        },
+      })
+        .composite(composites)
+        .png()
+        .toFile(actualPath);
+    }
 
     fs.copyFileSync(refPath, outRefPath);
 
