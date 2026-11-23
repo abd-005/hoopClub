@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { SlidingText } from "@/components/ui/SlidingText";
 import { programCards } from "@/data/programs";
 
 type SearchEntry = {
@@ -149,7 +150,7 @@ export function HeaderSearchDialog({ dialogRef }: HeaderSearchDialogProps) {
           type="button"
           aria-label="Close search"
           onClick={() => dialogRef.current?.close()}
-          className="inline-flex size-[32px] cursor-pointer items-center justify-center rounded-[var(--radius-xl)] bg-sky-blue text-jet-black transition-colors duration-200 hover:bg-champion-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black"
+          className="inline-flex size-[32px] cursor-pointer items-center justify-center rounded-[var(--radius-xl)] bg-sky-blue text-jet-black transition-[background-color,border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rounded-[8px] hover:bg-champion-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black"
         >
           <span aria-hidden="true" className="text-[18px] leading-none">
             ×
@@ -190,11 +191,11 @@ export function HeaderSearchDialog({ dialogRef }: HeaderSearchDialogProps) {
                 <Link
                   href={item.href}
                   onClick={() => dialogRef.current?.close()}
-                  className="flex items-center justify-between gap-sp-16 rounded-[var(--radius-m)] bg-sky-blue/60 px-sp-16 py-sp-12 transition-colors duration-200 hover:bg-champion-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black"
+                  className="group flex items-center justify-between gap-sp-16 rounded-[var(--radius-m)] bg-sky-blue/60 px-sp-16 py-sp-12 transition-colors duration-200 hover:bg-champion-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-sp-8">
-                      <span className="type-t2 text-jet-black">{item.title}</span>
+                      <SlidingText text={item.title} direction="down" className="type-t2 text-jet-black" />
                       <span className="rounded-[var(--radius-xl)] bg-ice-white px-sp-8 py-sp-4 text-[11px] font-medium text-carbon-gray">
                         {item.category}
                       </span>

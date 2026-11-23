@@ -5,6 +5,7 @@ import { ScrollDownButton } from "@/components/home/ScrollDownButton";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
+import { SlidingText } from "@/components/ui/SlidingText";
 
 const ATHLETES = [
   { src: "/images/home/hero-avatar-1.png", alt: "HoopClub athlete" },
@@ -29,7 +30,7 @@ function SocialProof({ compact = false }: { compact?: boolean }) {
             height={compact ? 24 : 32}
             className={`${compact ? "h-[24px] w-[24px]" : "h-[32px] w-[32px]"} ${
               index < ATHLETES.length - 1 ? (compact ? "-mr-sp-6" : "-mr-sp-8") : ""
-            } rounded-[var(--radius-xl)] object-cover`}
+            } rounded-[var(--radius-xl)] object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-10 hover:scale-110`}
           />
         ))}
       </div>
@@ -44,18 +45,27 @@ function CtaLink({ compact = false }: { compact?: boolean }) {
   return (
     <Link
       href="/program-details/shooting-skills-lab"
-      className={`group inline-flex items-center justify-center rounded-[var(--radius-xl)] bg-ice-white text-jet-black transition-colors duration-200 hover:bg-electric-orange hover:text-ice-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black ${
+      className={`group inline-flex items-center justify-center rounded-[var(--radius-xl)] bg-ice-white text-jet-black transition-[background-color,color,border-radius,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rounded-[12px] hover:bg-electric-orange hover:text-ice-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black ${
         compact ? "gap-sp-8 py-sp-8 pl-sp-16 pr-sp-8" : "gap-sp-12 py-sp-8 pl-sp-24 pr-sp-8"
       }`}
     >
-      <span className="type-t2 whitespace-nowrap">Start Training</span>
+      <SlidingText
+        text="Start Training"
+        direction="down"
+        className="type-t2 whitespace-nowrap"
+      />
       <span
         aria-hidden="true"
-        className={`inline-flex shrink-0 items-center rounded-[var(--radius-xl)] bg-champion-blue text-jet-black transition-transform duration-200 group-hover:translate-x-[1px] group-hover:-translate-y-[1px] ${
+        className={`relative inline-flex shrink-0 items-center overflow-hidden rounded-[var(--radius-xl)] bg-champion-blue text-jet-black transition-[border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rounded-[8px] ${
           compact ? "p-sp-6" : "p-sp-8"
         }`}
       >
-        <Icon name="arrow-up-right" size={compact ? 8 : 16} />
+        <span className="inline-flex transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[150%] group-hover:-translate-y-[150%] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
+          <Icon name="arrow-up-right" size={compact ? 8 : 16} />
+        </span>
+        <span className="pointer-events-none absolute inset-0 inline-flex items-center justify-center -translate-x-[150%] translate-y-[150%] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:hidden">
+          <Icon name="arrow-up-right" size={compact ? 8 : 16} />
+        </span>
       </span>
     </Link>
   );
@@ -91,14 +101,16 @@ export function Hero() {
                 data-hero-ball=""
                 className="pointer-events-none absolute left-[calc(50%+5px)] top-[63px] z-[1] h-[390px] w-[360px] -translate-x-1/2 lg:left-[calc(50%+15px)] lg:top-[-18px] lg:h-[1164px] lg:w-[1074px]"
               >
-                <Image
-                  src="/images/home/hero-ball.webp"
-                  alt=""
-                  fill
-                  loading="eager"
-                  sizes="(max-width: 1023px) 359px, 1066px"
-                  className="object-contain"
-                />
+                <div data-hero-ball-inner="" className="relative size-full">
+                  <Image
+                    src="/images/home/hero-ball.webp"
+                    alt=""
+                    fill
+                    loading="eager"
+                    sizes="(max-width: 1023px) 360px, 1074px"
+                    className="object-contain"
+                  />
+                </div>
               </div>
 
               <div className="flex items-start justify-between gap-sp-48">
@@ -113,7 +125,7 @@ export function Hero() {
                   data-hero-card=""
                   className="hidden w-[333px] shrink-0 pt-sp-24 lg:block"
                 >
-                  <div className="flex h-[226px] flex-col gap-sp-8 overflow-hidden rounded-[var(--radius-l)] bg-ice-white/[0.04] p-sp-16 ring-1 ring-inset ring-ice-white/25 backdrop-blur-md">
+                  <div className="flex h-[226px] flex-col gap-sp-8 overflow-hidden rounded-[var(--radius-l)] bg-ice-white/[0.04] p-sp-16 ring-1 ring-inset ring-ice-white/25 backdrop-blur-md transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:ring-ice-white/45">
                     <div className="relative min-h-0 flex-1 overflow-hidden rounded-[8px]">
                       <Image
                         src="/images/home/hero-card.png"
