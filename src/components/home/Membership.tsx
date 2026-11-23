@@ -1,12 +1,28 @@
+import { MembershipAnimator } from "@/components/home/MembershipAnimator";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Icon } from "@/components/ui/Icon";
 import { Label } from "@/components/ui/Label";
 import { Section } from "@/components/ui/Section";
-import {
-  homeMembershipSection,
-  type HomeMembershipPlan,
-} from "@/data/home";
+import { homeMembershipSection, type HomeMembershipPlan } from "@/data/home";
+
+function CheckMarkIcon() {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+      className="size-[8px] text-jet-black lg:size-[10px]"
+    >
+      <path
+        d="M2.2 6.2L4.8 8.8L9.8 3.4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 function PlanCard({
   plan,
@@ -21,8 +37,11 @@ function PlanCard({
 
   return (
     <article
-      className={`flex min-w-0 flex-col gap-sp-24 rounded-[var(--radius-m)] p-sp-16 lg:flex-1 lg:gap-sp-24 lg:rounded-[var(--radius-l)] lg:p-sp-24 ${
-        highlighted ? "bg-champion-blue" : "bg-sky-blue"
+      data-membership-card=""
+      className={`flex min-w-0 flex-col gap-sp-24 rounded-[var(--radius-m)] bg-sky-blue p-sp-16 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(34,34,34,0.08)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:flex-1 lg:gap-sp-24 lg:rounded-[var(--radius-l)] lg:p-sp-24 ${
+        highlighted
+          ? "lg:bg-champion-blue lg:hover:shadow-[0_18px_40px_rgba(180,219,249,0.55)]"
+          : ""
       }`}
     >
       <div className="flex flex-col gap-sp-12 lg:gap-sp-16">
@@ -35,8 +54,8 @@ function PlanCard({
           </span>
         </div>
         <p
-          className={`type-t3 lg:text-[16px] ${
-            highlighted ? "text-carbon-gray" : "text-steel-gray"
+          className={`type-t3 text-steel-gray lg:text-[16px] ${
+            highlighted ? "lg:text-carbon-gray" : ""
           }`}
         >
           {plan.description}
@@ -47,20 +66,11 @@ function PlanCard({
         {plan.features.map((feature) => (
           <li key={feature} className="flex items-start gap-sp-16 lg:items-center">
             <span
-              className={`inline-flex size-[16px] shrink-0 items-center justify-center rounded-[var(--radius-xl)] lg:size-[18px] ${
-                highlighted ? "bg-ice-white" : "bg-champion-blue"
+              className={`mt-sp-4 inline-flex size-[16px] shrink-0 items-center justify-center rounded-[var(--radius-xl)] bg-champion-blue lg:mt-0 lg:size-[18px] ${
+                highlighted ? "lg:bg-ice-white" : ""
               }`}
             >
-              <Icon
-                name="checked"
-                size={8}
-                className={`lg:hidden ${highlighted ? "text-ice-white" : "text-jet-black"}`}
-              />
-              <Icon
-                name="checked"
-                size={10}
-                className={`hidden lg:block ${highlighted ? "text-ice-white" : "text-jet-black"}`}
-              />
+              <CheckMarkIcon />
             </span>
             <span className="type-t3 text-jet-black lg:text-[16px]">{feature}</span>
           </li>
@@ -77,8 +87,8 @@ function PlanCard({
               <span className="text-[12px] leading-[1.5] lg:text-[14px]">/month</span>
             </p>
             <p
-              className={`type-t5 lg:text-[14px] ${
-                highlighted ? "text-carbon-gray" : "text-steel-gray"
+              className={`type-t5 text-steel-gray lg:text-[14px] ${
+                highlighted ? "lg:text-carbon-gray" : ""
               }`}
             >
               {plan.billingNote}
@@ -92,8 +102,8 @@ function PlanCard({
               <span className="text-[12px] leading-[1.5] lg:text-[14px]">/year</span>
             </p>
             <p
-              className={`type-t5 lg:text-[14px] ${
-                highlighted ? "text-carbon-gray" : "text-steel-gray"
+              className={`type-t5 text-steel-gray lg:text-[14px] ${
+                highlighted ? "lg:text-carbon-gray" : ""
               }`}
             >
               {plan.savings}
@@ -103,7 +113,9 @@ function PlanCard({
         <Button
           variant="secondary"
           href="/contact"
-          className={`w-full ${highlighted ? "bg-ice-white!" : ""}`}
+          className={`w-full ${
+            highlighted ? "lg:bg-ice-white! lg:hover:bg-electric-orange!" : ""
+          }`}
         >
           <span className="lg:hidden">{mobileButtonLabel}</span>
           <span className="hidden lg:inline">{desktopButtonLabel}</span>
@@ -124,32 +136,39 @@ export function Membership() {
   } = homeMembershipSection;
 
   return (
-    <Container>
+    <Container className="mt-sp-48 lg:mt-[80px]">
       <div data-section="membership">
         <Section
           id="membership"
           className="rounded-[var(--radius-m)] bg-ice-white py-sp-16 lg:rounded-[var(--radius-l)] lg:py-sp-48"
         >
-        <div className="flex flex-col gap-sp-32 lg:gap-sp-48">
-          <div className="flex flex-col items-center gap-sp-12 text-center">
-            <Label>{label}</Label>
-            <h2 className="type-h2 text-jet-black">{title}</h2>
-            <p className="type-t3 max-w-[720px] text-steel-gray lg:text-[16px]">
-              {description}
-            </p>
-          </div>
+          <MembershipAnimator className="flex flex-col gap-sp-32 lg:gap-sp-48">
+            <div className="flex flex-col items-center gap-sp-12 text-center">
+              <div data-membership-label="" className="flex">
+                <Label>{label}</Label>
+              </div>
+              <h2 data-membership-title="" className="type-h2 text-jet-black">
+                {title}
+              </h2>
+              <p
+                data-membership-desc=""
+                className="type-t3 max-w-[720px] text-steel-gray lg:text-[16px]"
+              >
+                {description}
+              </p>
+            </div>
 
-          <div className="flex flex-col gap-sp-16 lg:flex-row lg:gap-sp-24">
-            {plans.map((plan) => (
-              <PlanCard
-                key={plan.name}
-                plan={plan}
-                desktopButtonLabel={desktopButtonLabel}
-                mobileButtonLabel={mobileButtonLabel}
-              />
-            ))}
-          </div>
-        </div>
+            <div className="flex flex-col gap-sp-16 lg:flex-row lg:gap-sp-24">
+              {plans.map((plan) => (
+                <PlanCard
+                  key={plan.name}
+                  plan={plan}
+                  desktopButtonLabel={desktopButtonLabel}
+                  mobileButtonLabel={mobileButtonLabel}
+                />
+              ))}
+            </div>
+          </MembershipAnimator>
         </Section>
       </div>
     </Container>
