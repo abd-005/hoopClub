@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SlidingText } from "@/components/ui/SlidingText";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 
 const ATHLETES = [
   { src: "/images/home/hero-avatar-1.png", alt: "HoopClub athlete" },
@@ -114,12 +115,13 @@ export function Hero() {
               </div>
 
               <div className="flex items-start justify-between gap-sp-48">
-                <h1
-                  data-hero-heading=""
+                <SplitTitle
+                  as="h1"
+                  trigger="mount"
+                  delay={0.12}
+                  text="Hoop Building Athletes Beyond Basketball"
                   className="type-h1 text-ice-white lg:w-[752px]"
-                >
-                  Hoop Building Athletes Beyond Basketball
-                </h1>
+                />
 
                 <div
                   data-hero-card=""

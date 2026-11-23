@@ -4,7 +4,7 @@ Source of truth: `../resources/references/Homepage/Homepage Desktop.png` & `Home
 
 | # | Section | Status | Desktop Delta / Mismatch | Mobile Delta / Mismatch | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 01 | hero (+header) | approved-frozen | +0px / 2.96% | +0px / 4.24% (unmasked; background photo court-line angle) | GSAP load/parallax (expo.out 1.05-1.4s) + Framer Motion nav/scroll + native Search dialog |
+| 01 | hero (+header) | approved-frozen | +0px / 2.77% | +0px / 4.04% (unmasked; background photo court-line angle) | GSAP SplitTitle + load/ball parallax reset + Framer Motion light fixed navbar + SlidingText links/buttons + ScrollDown bounce + native Search dialog |
 | 02 | partners | pending | - | - | |
 | 03 | values | pending | - | - | |
 | 04 | program | pending | - | - | |

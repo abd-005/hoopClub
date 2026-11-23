@@ -24,7 +24,6 @@ export function HeroAnimator({
       const bg = root.querySelectorAll("[data-hero-bg]");
       const ballParallax = root.querySelector("[data-hero-ball]");
       const ballInner = root.querySelector("[data-hero-ball-inner]");
-      const heading = root.querySelector("[data-hero-heading]");
       const card = root.querySelector("[data-hero-card]");
       const copy = root.querySelector("[data-hero-copy]");
       const scrollHint = root.querySelector("[data-hero-scroll]");
@@ -41,19 +40,6 @@ export function HeroAnimator({
             clearProps: "transform,opacity",
           },
           0,
-        );
-      }
-
-      if (heading) {
-        tl.from(
-          heading,
-          {
-            y: 32,
-            opacity: 0,
-            duration: 1.25,
-            clearProps: "transform,opacity",
-          },
-          0.12,
         );
       }
 

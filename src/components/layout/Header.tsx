@@ -104,6 +104,10 @@ export function Header() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
+  const focusRing = scrolled
+    ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 focus-visible:ring-offset-ice-white"
+    : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black";
+
   return (
     <MotionConfig reducedMotion="user">
       <motion.header
@@ -116,15 +120,15 @@ export function Header() {
           duration: 0.42,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className={`fixed inset-x-0 top-0 z-50 text-ice-white transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled ? "pt-sp-8 lg:pt-sp-12" : "pt-sp-24 lg:pt-sp-48"
+        className={`fixed inset-x-0 top-0 z-50 transition-[padding,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          scrolled ? "pt-sp-8 text-jet-black lg:pt-sp-12" : "pt-sp-24 text-ice-white lg:pt-sp-48"
         }`}
       >
         <Container>
           <div
             className={`transition-[background-color,box-shadow,border-radius,padding,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               scrolled
-                ? "rounded-[var(--radius-l)] bg-jet-black/75 py-sp-12 shadow-lg ring-1 ring-inset ring-ice-white/15 backdrop-blur-md lg:py-sp-16"
+                ? "rounded-[var(--radius-l)] bg-ice-white/90 py-sp-12 shadow-[0_8px_24px_rgba(34,34,34,0.06)] ring-1 ring-inset ring-champion-blue/60 backdrop-blur-md lg:py-sp-16"
                 : "bg-transparent"
             }`}
           >
@@ -138,10 +142,14 @@ export function Header() {
                         key={item.label}
                         href={item.href}
                         aria-current={active ? "page" : undefined}
-                        className={`group type-t1 whitespace-nowrap transition-[background-color,color,border-radius,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black ${
+                        className={`group type-t1 whitespace-nowrap transition-[background-color,color,border-radius,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${focusRing} ${
                           active
-                            ? "rounded-[var(--radius-xl)] bg-ice-white px-sp-16 py-sp-6 text-jet-black hover:rounded-[10px]"
-                            : "text-ice-white hover:opacity-90"
+                            ? scrolled
+                              ? "rounded-[var(--radius-xl)] bg-champion-blue px-sp-16 py-sp-6 text-jet-black hover:rounded-[10px]"
+                              : "rounded-[var(--radius-xl)] bg-ice-white px-sp-16 py-sp-6 text-jet-black hover:rounded-[10px]"
+                            : scrolled
+                              ? "text-jet-black hover:text-electric-orange"
+                              : "text-ice-white hover:opacity-90"
                         }`}
                         style={active ? { fontSize: 16, fontWeight: 500 } : undefined}
                       >
@@ -154,16 +162,35 @@ export function Header() {
                 <Link
                   href="/"
                   aria-label="HoopClub home"
-                  className="shrink-0 rounded-[4px] transition-opacity duration-300 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black"
+                  className={`shrink-0 rounded-[4px] transition-opacity duration-300 hover:opacity-90 ${focusRing}`}
                 >
-                  <Image
-                    src="/logos/hoopclub-logo.svg"
-                    alt=""
-                    width={192}
-                    height={40}
-                    priority
-                    className="block h-[40px] w-[192px]"
-                  />
+                  {scrolled ? (
+                    <span className="flex h-[40px] w-[192px] items-center justify-center gap-sp-12">
+                      <Image
+                        src="/images/footer/footer-logo-mark-desktop.svg"
+                        alt=""
+                        width={28}
+                        height={28}
+                        className="block size-[28px]"
+                      />
+                      <Image
+                        src="/images/footer/footer-logo-text-desktop.svg"
+                        alt="HoopClub"
+                        width={128}
+                        height={28}
+                        className="block h-[28px] w-[128px]"
+                      />
+                    </span>
+                  ) : (
+                    <Image
+                      src="/logos/hoopclub-logo.svg"
+                      alt=""
+                      width={192}
+                      height={40}
+                      priority
+                      className="block h-[40px] w-[192px]"
+                    />
+                  )}
                 </Link>
 
                 <div className="flex flex-1 items-center justify-end gap-sp-16">
@@ -171,7 +198,11 @@ export function Header() {
                     type="button"
                     onClick={openSearch}
                     aria-label="Search HoopClub"
-                    className="group flex cursor-pointer items-center gap-sp-24 rounded-[var(--radius-xl)] bg-ice-white/10 py-sp-8 pl-sp-24 pr-sp-8 text-ice-white ring-1 ring-inset ring-ice-white/40 transition-[background-color,border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rounded-[12px] hover:bg-ice-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black"
+                    className={`group flex cursor-pointer items-center gap-sp-24 rounded-[var(--radius-xl)] py-sp-8 pl-sp-24 pr-sp-8 transition-[background-color,color,border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rounded-[12px] ${focusRing} ${
+                      scrolled
+                        ? "bg-sky-blue text-jet-black ring-1 ring-inset ring-champion-blue/80 hover:bg-champion-blue/40"
+                        : "bg-ice-white/10 text-ice-white ring-1 ring-inset ring-ice-white/40 hover:bg-ice-white/20"
+                    }`}
                   >
                     <SlidingText
                       text="Search Here"
@@ -187,7 +218,11 @@ export function Header() {
                   </button>
                   <Link
                     href="/contact"
-                    className="group type-t2 whitespace-nowrap rounded-[var(--radius-xl)] bg-ice-white px-sp-24 py-sp-12 text-jet-black transition-[background-color,color,border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rounded-[12px] hover:bg-champion-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black"
+                    className={`group type-t2 whitespace-nowrap rounded-[var(--radius-xl)] px-sp-24 py-sp-12 transition-[background-color,color,border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rounded-[12px] ${focusRing} ${
+                      scrolled
+                        ? "bg-champion-blue text-jet-black hover:bg-electric-orange hover:text-ice-white"
+                        : "bg-ice-white text-jet-black hover:bg-champion-blue"
+                    }`}
                   >
                     <SlidingText text="Get In Touch" direction="down" />
                   </Link>
@@ -198,16 +233,35 @@ export function Header() {
                 <Link
                   href="/"
                   aria-label="HoopClub home"
-                  className="rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black"
+                  className={`rounded-[4px] ${focusRing}`}
                 >
-                  <Image
-                    src="/logos/hoopclub-logo.svg"
-                    alt=""
-                    width={192}
-                    height={40}
-                    priority
-                    className="block h-[20px] w-[96px]"
-                  />
+                  {scrolled ? (
+                    <span className="flex h-[20px] items-center gap-sp-6">
+                      <Image
+                        src="/images/footer/footer-logo-mark-mobile.svg"
+                        alt=""
+                        width={16}
+                        height={16}
+                        className="block size-[16px]"
+                      />
+                      <Image
+                        src="/images/footer/footer-logo-text-mobile.svg"
+                        alt="HoopClub"
+                        width={74}
+                        height={16}
+                        className="block h-[16px] w-[74px]"
+                      />
+                    </span>
+                  ) : (
+                    <Image
+                      src="/logos/hoopclub-logo.svg"
+                      alt=""
+                      width={192}
+                      height={40}
+                      priority
+                      className="block h-[20px] w-[96px]"
+                    />
+                  )}
                 </Link>
                 <button
                   ref={toggleBtnRef}
@@ -216,7 +270,9 @@ export function Header() {
                   aria-expanded={menuOpen}
                   aria-controls="mobile-menu"
                   onClick={() => setMenuOpen((open) => !open)}
-                  className="flex size-[20px] cursor-pointer items-center justify-center rounded-[4px] text-ice-white transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black"
+                  className={`flex size-[20px] cursor-pointer items-center justify-center rounded-[4px] transition-opacity duration-200 hover:opacity-80 ${focusRing} ${
+                    scrolled ? "text-jet-black" : "text-ice-white"
+                  }`}
                 >
                   {menuOpen ? (
                     <span aria-hidden="true" className="text-[20px] leading-none">
