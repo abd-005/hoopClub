@@ -34,6 +34,7 @@ export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [hidden, setHidden] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
@@ -49,11 +50,18 @@ export function Header() {
 
     if (latest <= 40) {
       setScrolled(false);
+      setPastHero(false);
       setHidden(false);
       return;
     }
 
     setScrolled(true);
+
+    const heroEl = document.querySelector('[data-section="hero"]');
+    const heroThreshold = heroEl
+      ? heroEl.getBoundingClientRect().height - 72
+      : 680;
+    setPastHero(latest >= heroThreshold);
 
     if (menuOpen) {
       setHidden(false);
@@ -104,8 +112,10 @@ export function Header() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const focusRing = scrolled
-    ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 focus-visible:ring-offset-ice-white"
+  const darkInk = scrolled && pastHero;
+
+  const focusRing = darkInk
+    ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jet-black focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
     : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-white focus-visible:ring-offset-2 focus-visible:ring-offset-jet-black";
 
   return (
@@ -121,14 +131,18 @@ export function Header() {
           ease: [0.22, 1, 0.36, 1],
         }}
         className={`fixed inset-x-0 top-0 z-50 transition-[padding,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled ? "pt-sp-8 text-jet-black lg:pt-sp-12" : "pt-sp-24 text-ice-white lg:pt-sp-48"
+          scrolled
+            ? `pt-sp-8 lg:pt-sp-12 ${darkInk ? "text-jet-black" : "text-ice-white"}`
+            : "pt-sp-24 text-ice-white lg:pt-sp-48"
         }`}
       >
         <Container>
           <div
             className={`transition-[background-color,box-shadow,border-radius,padding,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               scrolled
-                ? "rounded-[var(--radius-l)] bg-ice-white/90 py-sp-12 shadow-[0_8px_24px_rgba(34,34,34,0.06)] ring-1 ring-inset ring-champion-blue/60 backdrop-blur-md lg:py-sp-16"
+                ? darkInk
+                  ? "rounded-[var(--radius-l)] bg-ice-white/[0.08] py-sp-12 shadow-[0_8px_32px_rgba(34,34,34,0.06)] ring-1 ring-inset ring-jet-black/10 backdrop-blur-xl lg:py-sp-16"
+                  : "rounded-[var(--radius-l)] bg-ice-white/[0.04] py-sp-12 ring-1 ring-inset ring-ice-white/25 backdrop-blur-xl lg:py-sp-16"
                 : "bg-transparent"
             }`}
           >
@@ -144,10 +158,10 @@ export function Header() {
                         aria-current={active ? "page" : undefined}
                         className={`group type-t1 whitespace-nowrap transition-[background-color,color,border-radius,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${focusRing} ${
                           active
-                            ? scrolled
+                            ? darkInk
                               ? "rounded-[var(--radius-xl)] bg-champion-blue px-sp-16 py-sp-6 text-jet-black hover:rounded-[10px]"
                               : "rounded-[var(--radius-xl)] bg-ice-white px-sp-16 py-sp-6 text-jet-black hover:rounded-[10px]"
-                            : scrolled
+                            : darkInk
                               ? "text-jet-black hover:text-electric-orange"
                               : "text-ice-white hover:opacity-90"
                         }`}
@@ -164,7 +178,7 @@ export function Header() {
                   aria-label="HoopClub home"
                   className={`shrink-0 rounded-[4px] transition-opacity duration-300 hover:opacity-90 ${focusRing}`}
                 >
-                  {scrolled ? (
+                  {darkInk ? (
                     <span className="flex h-[40px] w-[192px] items-center justify-center gap-sp-12">
                       <Image
                         src="/images/footer/footer-logo-mark-desktop.svg"
@@ -199,8 +213,8 @@ export function Header() {
                     onClick={openSearch}
                     aria-label="Search HoopClub"
                     className={`group flex cursor-pointer items-center gap-sp-24 rounded-[var(--radius-xl)] py-sp-8 pl-sp-24 pr-sp-8 transition-[background-color,color,border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rounded-[12px] ${focusRing} ${
-                      scrolled
-                        ? "bg-sky-blue text-jet-black ring-1 ring-inset ring-champion-blue/80 hover:bg-champion-blue/40"
+                      darkInk
+                        ? "bg-ice-white/25 text-jet-black ring-1 ring-inset ring-jet-black/15 backdrop-blur-md hover:bg-ice-white/45"
                         : "bg-ice-white/10 text-ice-white ring-1 ring-inset ring-ice-white/40 hover:bg-ice-white/20"
                     }`}
                   >
@@ -219,7 +233,7 @@ export function Header() {
                   <Link
                     href="/contact"
                     className={`group type-t2 whitespace-nowrap rounded-[var(--radius-xl)] px-sp-24 py-sp-12 transition-[background-color,color,border-radius] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rounded-[12px] ${focusRing} ${
-                      scrolled
+                      darkInk
                         ? "bg-champion-blue text-jet-black hover:bg-electric-orange hover:text-ice-white"
                         : "bg-ice-white text-jet-black hover:bg-champion-blue"
                     }`}
@@ -235,7 +249,7 @@ export function Header() {
                   aria-label="HoopClub home"
                   className={`rounded-[4px] ${focusRing}`}
                 >
-                  {scrolled ? (
+                  {darkInk ? (
                     <span className="flex h-[20px] items-center gap-sp-6">
                       <Image
                         src="/images/footer/footer-logo-mark-mobile.svg"
@@ -271,7 +285,7 @@ export function Header() {
                   aria-controls="mobile-menu"
                   onClick={() => setMenuOpen((open) => !open)}
                   className={`flex size-[20px] cursor-pointer items-center justify-center rounded-[4px] transition-opacity duration-200 hover:opacity-80 ${focusRing} ${
-                    scrolled ? "text-jet-black" : "text-ice-white"
+                    darkInk ? "text-jet-black" : "text-ice-white"
                   }`}
                 >
                   {menuOpen ? (

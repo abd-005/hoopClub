@@ -23,7 +23,7 @@ export function SplitTitle({
   className = "",
   trigger = "scroll",
   delay = 0,
-  stagger = 0.065,
+  stagger = 0.028,
 }: SplitTitleProps) {
   const rootRef = useRef<HTMLHeadingElement>(null);
 
@@ -33,20 +33,19 @@ export function SplitTitle({
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const words = el.querySelectorAll("[data-split-word]");
-      if (!words.length) return;
+      const chars = el.querySelectorAll("[data-split-char]");
+      if (!chars.length) return;
 
-      gsap.from(words, {
+      gsap.from(chars, {
         yPercent: 115,
-        rotateZ: 2.5,
         opacity: 0,
-        duration: 1.05,
+        filter: "blur(5px)",
+        duration: 0.85,
         delay,
         stagger,
         ease: "expo.out",
         force3D: true,
-        transformOrigin: "0% 100%",
-        clearProps: "transform,opacity",
+        clearProps: "transform,opacity,filter",
         ...(trigger === "scroll"
           ? {
               scrollTrigger: {
@@ -65,15 +64,24 @@ export function SplitTitle({
   const words = text.split(" ");
 
   return (
-    <Tag ref={rootRef} className={className}>
-      {words.map((word, index) => (
-        <Fragment key={`${word}-${index}`}>
-          <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-top">
-            <span data-split-word="" className="inline-block will-change-transform">
-              {word}
-            </span>
+    <Tag ref={rootRef} className={className} aria-label={text}>
+      {words.map((word, wordIndex) => (
+        <Fragment key={`${word}-${wordIndex}`}>
+          <span
+            aria-hidden="true"
+            className="-mb-[0.12em] inline-block overflow-hidden whitespace-nowrap pb-[0.12em] align-top"
+          >
+            {Array.from(word).map((char, charIndex) => (
+              <span
+                key={`${wordIndex}-${charIndex}`}
+                data-split-char=""
+                className="inline-block will-change-transform"
+              >
+                {char}
+              </span>
+            ))}
           </span>
-          {index < words.length - 1 ? " " : null}
+          {wordIndex < words.length - 1 ? " " : null}
         </Fragment>
       ))}
     </Tag>

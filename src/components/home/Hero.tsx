@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeroAnimator } from "@/components/home/HeroAnimator";
+import { HeroFeatureCard } from "@/components/home/HeroFeatureCard";
 import { ScrollDownButton } from "@/components/home/ScrollDownButton";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
+import { RevealText } from "@/components/ui/RevealText";
 import { Section } from "@/components/ui/Section";
 import { SlidingText } from "@/components/ui/SlidingText";
 import { SplitTitle } from "@/components/ui/SplitTitle";
@@ -127,30 +129,7 @@ export function Hero() {
                   data-hero-card=""
                   className="hidden w-[333px] shrink-0 pt-sp-24 lg:block"
                 >
-                  <div className="flex h-[226px] flex-col gap-sp-8 overflow-hidden rounded-[var(--radius-l)] bg-ice-white/[0.04] p-sp-16 ring-1 ring-inset ring-ice-white/25 backdrop-blur-md transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:ring-ice-white/45">
-                    <div className="relative min-h-0 flex-1 overflow-hidden rounded-[8px]">
-                      <Image
-                        src="/images/home/hero-card.png"
-                        alt="HoopClub training session"
-                        fill
-                        sizes="301px"
-                        className="object-cover object-bottom"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-sp-6">
-                      <p className="type-t2 text-ice-white">Become A Skilled Hooper This Season</p>
-                      <div className="flex items-center gap-sp-12">
-                        <span className="flex items-center gap-sp-6">
-                          <Icon name="user" size={16} className="text-ice-white" />
-                          <span className="type-t5 whitespace-nowrap text-ice-white">Professional Coach</span>
-                        </span>
-                        <span className="flex items-center gap-sp-6">
-                          <Icon name="prize" size={16} className="brightness-0 invert" />
-                          <span className="type-t5 whitespace-nowrap text-ice-white">Competition Ready</span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                  <HeroFeatureCard />
                 </div>
               </div>
 
@@ -189,10 +168,14 @@ export function Hero() {
                     <div className="hidden lg:flex">
                       <SocialProof />
                     </div>
-                    <p className="type-t3 text-ice-white lg:text-[18px] lg:leading-[1.5]">
+                    <RevealText
+                      trigger="mount"
+                      delay={0.48}
+                      className="type-t3 text-ice-white lg:text-[18px] lg:leading-[1.5]"
+                    >
                       HoopClub Basketball Academy develops athletes through structured training, expert coaching,
                       and competitive opportunities from beginner to professional players.
-                    </p>
+                    </RevealText>
                   </div>
 
                   <div className="relative z-10 flex items-center justify-between gap-sp-16 lg:block">
